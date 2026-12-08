@@ -29,7 +29,7 @@ test.describe("Responsive layout matrix", () => {
     const expectedColumns = [
       { width: 390, columns: 2 },
       { width: 717, columns: 2 },
-      { width: 834, columns: 2 },
+      { width: 834, columns: 3 },
       { width: 1440, columns: 4 },
     ];
 
@@ -37,11 +37,41 @@ test.describe("Responsive layout matrix", () => {
       await page.setViewportSize({ width: item.width, height: 1000 });
       await page.goto("/", { waitUntil: "networkidle" });
       await expect(page.getByTestId("product-card").first()).toBeVisible();
-      const columnCount = await page.getByTestId("product-grid").evaluate((element) => {
-        return getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length;
-      });
-      expect(columnCount, `unexpected grid at ${item.width}px`).toBe(item.columns);
+      await expect.poll(async () => {
+        return page.getByTestId("product-grid").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+      }, { message: `unexpected grid at ${item.width}px` }).toBe(item.columns);
     }
+  });
+
+  test("tablet uses three product columns and a two-column listing layout", async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 1112 });
+    await page.goto("/");
+    await expect(page.getByTestId("product-card").first()).toBeVisible();
+    await expect.poll(async () => {
+      return page.getByTestId("product-grid").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+    }).toBe(3);
+
+    await page.goto("/listing/olympus-mju-ii-film-camera", { waitUntil: "networkidle" });
+    await expect.poll(async () => {
+      return page.locator(".listing-layout").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+    }).toBe(2);
+    await expect(page.locator(".listing-summary")).toBeVisible();
+    await expect(page.locator(".listing-mobile-summary")).toBeHidden();
+  });
+
+  test("foldable keeps a two-column grid and single-column listing", async ({ page }) => {
+    await page.setViewportSize({ width: 717, height: 900 });
+    await page.goto("/");
+    await expect(page.getByTestId("product-card").first()).toBeVisible();
+    await expect.poll(async () => {
+      return page.getByTestId("product-grid").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+    }).toBe(2);
+
+    await page.goto("/listing/olympus-mju-ii-film-camera", { waitUntil: "networkidle" });
+    await expect.poll(async () => {
+      return page.locator(".listing-layout").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+    }).toBe(1);
+    await expect(page.locator(".mobile-listing-bar")).toBeVisible();
   });
 
   test("mobile primary navigation and listing CTA remain reachable", async ({ page }) => {

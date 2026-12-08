@@ -54,6 +54,8 @@ export type Product = {
   dimensions?: string;
   tags: string[];
   isFresh?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 export type PublishedListingInput = {
@@ -66,4 +68,6 @@ export type PublishedListingInput = {
   delivery: string[];
   negotiable: boolean;
   imageName?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };

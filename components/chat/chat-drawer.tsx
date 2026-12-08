@@ -11,23 +11,63 @@ import { cn } from "@/lib/cn";
 export function ChatDrawer() {
   const { chatProduct, closeChat, notify } = useMarketplace();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
     if (!chatProduct) return;
+    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setMessage("");
     setSent(false);
     document.body.classList.add("has-overlay");
     const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 50);
+    const getFocusableElements = () => {
+      const dialog = dialogRef.current;
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+    };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeChat();
+      if (event.key === "Escape") {
+        closeChat();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const activeElement = document.activeElement;
+      if (!dialog.contains(activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.clearTimeout(focusTimer);
       document.body.classList.remove("has-overlay");
       window.removeEventListener("keydown", onKeyDown);
+      const previous = previouslyFocusedRef.current;
+      previouslyFocusedRef.current = null;
+      if (previous?.isConnected) previous.focus();
     };
   }, [chatProduct, closeChat]);
 
@@ -44,7 +84,7 @@ export function ChatDrawer() {
   return (
     <div className="chat-layer">
       <button className="chat-backdrop" type="button" aria-label="Close chat" onClick={closeChat} />
-      <section className="chat-drawer" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+      <section ref={dialogRef} className="chat-drawer" role="dialog" aria-modal="true" aria-labelledby="chat-title" tabIndex={-1}>
         <header className="chat-drawer__header">
           <div>
             <span className="eyebrow">Chat with seller</span>
@@ -55,7 +95,7 @@ export function ChatDrawer() {
           </button>
         </header>
         <div className="chat-product">
-          <ProductArt kind={chatProduct.art} title={chatProduct.title} color={chatProduct.color} accent={chatProduct.accent} className="chat-product__art" />
+          <ProductArt kind={chatProduct.art} title={chatProduct.title} color={chatProduct.color} accent={chatProduct.accent} className="chat-product__art" imageSrc={chatProduct.imageSrc} imageAlt={chatProduct.imageAlt} />
           <div>
             <p>{chatProduct.title}</p>
             <strong>{formatPrice(chatProduct.price)}</strong>

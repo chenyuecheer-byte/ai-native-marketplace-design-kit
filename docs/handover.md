@@ -133,7 +133,7 @@ Implemented:
 
 Known limitations:
 
-- Chat focus is moved to the close button but a complete focus trap is not implemented.
+- Chat focus is trapped within the dialog and restored to the triggering control on close.
 - Automated WCAG scans are not a substitute for manual screen-reader testing.
 - Some decorative layered art can be complex for contrast auditing; final scans pass with the current composition.
 
@@ -157,18 +157,18 @@ Critical implementation details:
 ## 8. Limitations
 
 - No database, auth, payment, order, moderation, or real messaging.
-- Local uploaded photo appears in preview only; the published product uses generated local vector art based on category.
+- Local uploaded photos are compressed and persisted in browser storage; no server upload or CDN exists.
 - Product likes, reviews, and response times are seeded demo content.
 - Search is local string matching, not semantic/LLM retrieval.
 - No server-side rendering of locally published listing metadata.
-- No full focus trap in the chat drawer.
+- Browser storage quotas can prevent photo persistence; the UI falls back to generated art or a session-only listing with explicit feedback.
 - No Safari/Firefox or manual screen-reader validation in the recorded run.
 - No Lighthouse/performance goal was set; no performance improvement is claimed.
 
 ## 9. Recommended next steps
 
-1. Add a complete focus trap and restore-focus test for the chat drawer.
-2. Persist the selected photo with the local listing using IndexedDB or a demo API.
+1. Move local photo persistence from localStorage to IndexedDB for larger multi-image listings.
+2. Add real image upload through a demo API if server persistence becomes part of scope.
 3. Add a sold/reserved listing state and tests.
 4. Add saved-search and recent-search patterns.
 5. Add multi-image gallery data and keyboard thumbnail controls.

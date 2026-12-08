@@ -55,6 +55,39 @@ const artByCategory: Record<Category, Product["art"]> = {
   Audio: "headphones",
 };
 
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+const MAX_PHOTO_EDGE = 1280;
+
+function optimizeListingPhoto(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("The photo could not be read."));
+    reader.onload = () => {
+      const image = new window.Image();
+      image.onerror = () => reject(new Error("The selected file is not a readable image."));
+      image.onload = () => {
+        const scale = Math.min(1, MAX_PHOTO_EDGE / Math.max(image.naturalWidth, image.naturalHeight));
+        const width = Math.max(1, Math.round(image.naturalWidth * scale));
+        const height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext("2d");
+        if (!context) {
+          reject(new Error("This browser could not prepare the photo."));
+          return;
+        }
+        context.fillStyle = "#F6F2E9";
+        context.fillRect(0, 0, width, height);
+        context.drawImage(image, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      image.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function SellFlow() {
   const { addListing, notify } = useMarketplace();
   const [step, setStep] = useState(1);
@@ -64,6 +97,7 @@ export function SellFlow() {
   const [description, setDescription] = useState("");
   const [photoPreview, setPhotoPreview] = useState("");
   const [photoName, setPhotoName] = useState("");
+  const [preparingPhoto, setPreparingPhoto] = useState(false);
   const [price, setPrice] = useState("");
   const [location, setLocation] = useState("Tiong Bahru");
   const [delivery, setDelivery] = useState<string[]>(["Meet-up"]);
@@ -110,20 +144,30 @@ export function SellFlow() {
     isFresh: true,
   }), [title, priceNumber, condition, category, location, description, negotiable, delivery]);
 
-  const handlePhoto = (event: ChangeEvent<HTMLInputElement>) => {
+  const handlePhoto = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       notify("Choose an image file.", "error");
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhotoPreview(String(reader.result));
+    if (file.size > MAX_PHOTO_BYTES) {
+      notify("Choose an image smaller than 10 MB.", "error");
+      event.target.value = "";
+      return;
+    }
+    setPreparingPhoto(true);
+    try {
+      const optimizedPhoto = await optimizeListingPhoto(file);
+      setPhotoPreview(optimizedPhoto);
       setPhotoName(file.name);
-      notify("Photo added to the listing preview.", "success");
-    };
-    reader.readAsDataURL(file);
+      notify("Photo optimized and added to the listing preview.", "success");
+    } catch {
+      notify("This photo could not be prepared. Try a JPG, PNG or WebP image.", "error");
+      event.target.value = "";
+    } finally {
+      setPreparingPhoto(false);
+    }
   };
 
   const toggleDelivery = (option: string) => {
@@ -162,6 +206,8 @@ export function SellFlow() {
       delivery,
       negotiable,
       imageName: photoName,
+      imageSrc: photoPreview,
+      imageAlt: `Photo of ${title.trim()}`,
     });
     setPublished(product);
     notify("Your listing is now live in this local prototype.", "success");
@@ -174,6 +220,7 @@ export function SellFlow() {
     setDescription("");
     setPhotoPreview("");
     setPhotoName("");
+    setPreparingPhoto(false);
     setPrice("");
     setDelivery(["Meet-up"]);
     setNegotiable(true);
@@ -188,7 +235,7 @@ export function SellFlow() {
           <div className="sell-success__visual">
             <span className="sell-success__ring sell-success__ring--one" aria-hidden="true" />
             <span className="sell-success__ring sell-success__ring--two" aria-hidden="true" />
-            <ProductArt kind={published.art} title={published.title} color={published.color} accent={published.accent} large />
+            <ProductArt kind={published.art} title={published.title} color={published.color} accent={published.accent} large imageSrc={published.imageSrc} imageAlt={published.imageAlt} />
             <span className="sell-success__check"><Check size={26} aria-hidden="true" /></span>
           </div>
           <span className="eyebrow"><Sparkles size={14} aria-hidden="true" /> Listed in this prototype</span>
@@ -254,11 +301,11 @@ export function SellFlow() {
                         </div>
                       </div>
                     ) : (
-                      <button type="button" className="photo-uploader__empty" onClick={() => fileRef.current?.click()}>
+                      <button type="button" className="photo-uploader__empty" onClick={() => fileRef.current?.click()} disabled={preparingPhoto} aria-busy={preparingPhoto || undefined}>
                         <span><ImagePlus size={24} aria-hidden="true" /></span>
-                        <strong>Add a clear photo</strong>
+                        <strong>{preparingPhoto ? "Preparing photo…" : "Add a clear photo"}</strong>
                         <p>JPG, PNG or WebP. Use natural light and show any wear.</p>
-                        <span className="photo-uploader__cta">Choose photo</span>
+                        <span className="photo-uploader__cta">{preparingPhoto ? "Optimizing locally" : "Choose photo"}</span>
                       </button>
                     )}
                     {attempted && !photoPreview && <p className="form-field__error">Add one photo so buyers can understand the item.</p>}

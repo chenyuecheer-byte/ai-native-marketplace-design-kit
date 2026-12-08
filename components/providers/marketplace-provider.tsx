@@ -66,35 +66,6 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
-  useEffect(() => {
-    try {
-      const savedFavorites = window.localStorage.getItem(FAVORITES_KEY);
-      const savedListings = window.localStorage.getItem(LISTINGS_KEY);
-      if (savedFavorites) {
-        const parsed = JSON.parse(savedFavorites);
-        if (Array.isArray(parsed)) setFavoriteIds(parsed.filter((id): id is string => typeof id === "string"));
-      }
-      if (savedListings) {
-        const parsed = JSON.parse(savedListings);
-        if (Array.isArray(parsed)) setPublishedListings(parsed);
-      }
-    } catch {
-      // Corrupt local demo data should not block the marketplace.
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
-  }, [favoriteIds, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    window.localStorage.setItem(LISTINGS_KEY, JSON.stringify(publishedListings));
-  }, [publishedListings, hydrated]);
-
   const dismissToast = useCallback((id: number) => {
     setToasts((current) => current.filter((toast) => toast.id !== id));
   }, []);
@@ -108,15 +79,40 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
     [dismissToast],
   );
 
+  useEffect(() => {
+    try {
+      const savedFavorites = window.localStorage.getItem(FAVORITES_KEY);
+      const savedListings = window.localStorage.getItem(LISTINGS_KEY);
+      if (savedFavorites) {
+        const parsed = JSON.parse(savedFavorites);
+        if (Array.isArray(parsed)) setFavoriteIds(parsed.filter((id): id is string => typeof id === "string"));
+      }
+      if (savedListings) {
+        const parsed = JSON.parse(savedListings);
+        if (Array.isArray(parsed)) setPublishedListings(parsed);
+      }
+    } catch {
+      notify("Local demo data could not be read. The marketplace is still usable.", "error");
+    } finally {
+      setHydrated(true);
+    }
+  }, [notify]);
+
   const toggleFavorite = useCallback(
     (product: Product) => {
-      setFavoriteIds((current) => {
-        const exists = current.includes(product.id);
-        notify(exists ? `Removed “${product.title}” from saved finds.` : `Saved “${product.title}”.`, exists ? "default" : "success");
-        return exists ? current.filter((id) => id !== product.id) : [...current, product.id];
-      });
+      const exists = favoriteIds.includes(product.id);
+      const nextFavoriteIds = exists
+        ? favoriteIds.filter((id) => id !== product.id)
+        : [...favoriteIds, product.id];
+      try {
+        window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(nextFavoriteIds));
+      } catch {
+        notify("This favorite will remain for the current session, but browser storage is full.", "error");
+      }
+      setFavoriteIds(nextFavoriteIds);
+      notify(exists ? `Removed “${product.title}” from saved finds.` : `Saved “${product.title}”.`, exists ? "default" : "success");
     },
-    [notify],
+    [favoriteIds, notify],
   );
 
   const closeChat = useCallback(() => setChatProduct(null), []);
@@ -153,10 +149,27 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
       delivery: input.delivery,
       tags: [input.condition, input.category, input.delivery[0]].filter(Boolean),
       isFresh: true,
+      imageSrc: input.imageSrc,
+      imageAlt: input.imageAlt,
     };
-    setPublishedListings((current) => [product, ...current]);
-    return product;
-  }, []);
+
+    let persistedProduct = product;
+    try {
+      window.localStorage.setItem(LISTINGS_KEY, JSON.stringify([product, ...publishedListings]));
+    } catch {
+      const fallbackProduct = { ...product, imageSrc: undefined, imageAlt: undefined };
+      try {
+        window.localStorage.setItem(LISTINGS_KEY, JSON.stringify([fallbackProduct, ...publishedListings]));
+        persistedProduct = fallbackProduct;
+        notify("The photo was too large for local browser storage, so the listing was saved with generated art.", "error");
+      } catch {
+        notify("Browser storage is full. This listing is available only for the current session.", "error");
+      }
+    }
+
+    setPublishedListings((current) => [persistedProduct, ...current]);
+    return persistedProduct;
+  }, [notify, publishedListings]);
 
   const allProducts = useMemo(() => [...publishedListings, ...seedProducts], [publishedListings]);
 

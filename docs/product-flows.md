@@ -114,7 +114,7 @@ A product matches if its title, category, location, description, or tags contain
 | Initial hydration | Skeleton layout while local listings are read |
 | Saved | Heart filled and `aria-pressed="true"` |
 | Share | Clipboard success feedback; fallback toast if unavailable |
-| Chat open | Modal drawer, backdrop, Escape close, close-button focus |
+| Chat open | Modal drawer, backdrop, Escape close, trapped Tab/Shift+Tab focus, and focus restoration to the opener |
 | Product missing | “This find has moved on” recovery panel |
 | Mobile | Sticky price/action bar above the mobile tab bar |
 
@@ -138,7 +138,7 @@ A product matches if its title, category, location, description, or tags contain
 
 Required:
 
-- One image.
+- One image. Photos are compressed to a maximum 1280px edge before local storage.
 - Title of at least 8 characters.
 - Category.
 - Condition.
@@ -190,8 +190,8 @@ Displays title, condition, price, location, and handover summary. Each group has
 
 - User cannot skip Review.
 - Generated listing shows S$ price and selected condition.
-- User-created listing persists after reload.
-- Photo is handled locally and is not uploaded to a server.
+- User-created listing and its compressed photo persist after reload.
+- Photo storage failure falls back to generated art or session-only data with explicit user feedback; nothing is uploaded to a server.
 - Validation text is associated with the relevant input where applicable.
 
 ## 7. Global state model

@@ -87,7 +87,7 @@ Support and test at minimum:
 - Tablet: 834 × 1112.
 - Wide: 1440 × 1000.
 
-No route may have horizontal overflow. Product grids are 2 columns at mobile/foldable/tablet widths and 4 columns on wide screens. Fixed navigation must not make final content unreachable.
+No route may have horizontal overflow. Product grids are 2 columns at mobile/foldable widths, 3 columns at tablet width, and 4 columns on wide screens. At 834px, listing detail uses a two-column gallery/commercial-sidebar layout; below 821px it collapses to one column. Fixed navigation must not make final content unreachable.
 
 ## Quality commands
 

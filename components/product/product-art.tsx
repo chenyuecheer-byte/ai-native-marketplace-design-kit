@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { ProductArtKind } from "@/lib/types";
 
@@ -8,6 +12,8 @@ type ProductArtProps = {
   accent: string;
   className?: string;
   large?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 const outline = "#1C271F";
@@ -189,7 +195,13 @@ function DefaultArt({ accent }: { accent: string }) {
   );
 }
 
-export function ProductArt({ kind, title, color, accent, className, large = false }: ProductArtProps) {
+export function ProductArt({ kind, title, color, accent, className, large = false, imageSrc, imageAlt }: ProductArtProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [imageSrc]);
+
   const renderArt = () => {
     switch (kind) {
       case "camera":
@@ -217,20 +229,37 @@ export function ProductArt({ kind, title, color, accent, className, large = fals
     }
   };
 
+  const hasPhoto = Boolean(imageSrc && !imageFailed);
+
   return (
     <div
-      className={cn("product-art", className)}
+      className={cn("product-art", hasPhoto && "product-art--photo", className)}
       style={{ backgroundColor: color }}
       role="img"
-      aria-label={`${title} illustration`}
+      aria-label={hasPhoto ? (imageAlt ?? `Photo of ${title}`) : `${title} illustration`}
       data-testid="product-art"
     >
-      <span className="product-art__orb product-art__orb--one" />
-      <span className="product-art__orb product-art__orb--two" />
-      <svg viewBox="0 0 400 360" className={cn("product-art__svg", large && "product-art__svg--large")} aria-hidden="true">
-        {renderArt()}
-      </svg>
-      <span className="product-art__grain" aria-hidden="true" />
+      {hasPhoto ? (
+        <Image
+          src={imageSrc!}
+          alt=""
+          fill
+          unoptimized
+          sizes="(max-width: 760px) 50vw, (max-width: 940px) 33vw, 25vw"
+          className="product-art__image"
+          data-testid="product-photo"
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <>
+          <span className="product-art__orb product-art__orb--one" />
+          <span className="product-art__orb product-art__orb--two" />
+          <svg viewBox="0 0 400 360" className={cn("product-art__svg", large && "product-art__svg--large")} aria-hidden="true">
+            {renderArt()}
+          </svg>
+          <span className="product-art__grain" aria-hidden="true" />
+        </>
+      )}
     </div>
   );
 }

@@ -38,14 +38,26 @@ test.describe("Marketplace core flows", () => {
     await saveButton.click();
     await expect(page.getByRole("button", { name: "Remove from saved finds" }).first()).toHaveAttribute("aria-pressed", "true");
 
-    await page.getByRole("button", { name: "Chat with seller" }).click();
+    const chatTrigger = page.getByRole("button", { name: "Chat with seller" });
+    await chatTrigger.click();
     const dialog = page.getByRole("dialog", { name: "Ask Mika a question" });
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Close chat" })).toBeFocused();
     await expect(dialog.getByText("Olympus Mju II film camera")).toBeVisible();
     await dialog.getByRole("button", { name: "Is this still available?" }).click();
     await expect(dialog.getByRole("textbox", { name: "Message" })).toHaveValue("Is this still available?");
+    await dialog.getByRole("button", { name: "Close chat" }).focus();
+    await page.keyboard.press("Shift+Tab");
+    expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')))).toBe(true);
+    await dialog.getByRole("button", { name: "Close chat" }).focus();
+    for (let index = 0; index < 10; index += 1) {
+      await page.keyboard.press("Tab");
+      const focusInsideDialog = await page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')));
+      expect(focusInsideDialog).toBe(true);
+    }
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    await expect(chatTrigger).toBeFocused();
   });
 
   test("three-step publishing flow creates a local listing", async ({ page }) => {
@@ -71,8 +83,13 @@ test.describe("Marketplace core flows", () => {
     await expect(page.getByText("Vintage film camera kit", { exact: false })).toBeVisible();
 
     await page.getByRole("link", { name: "View listing" }).click();
+    await page.waitForURL(/\/listing\/vintage-film-camera-kit/);
     await expect(page.getByRole("heading", { level: 1, name: "Vintage film camera kit" }).first()).toBeVisible();
     await expect(page.getByText("S$165").filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByTestId("product-photo").first()).toBeVisible();
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1, name: "Vintage film camera kit" }).first()).toBeVisible();
+    await expect(page.getByTestId("product-photo").first()).toBeVisible();
   });
 
   test("empty and disabled states are present and actionable", async ({ page }) => {

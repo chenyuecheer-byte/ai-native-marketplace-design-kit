@@ -17,7 +17,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     <article className={cn("product-card", priority && "product-card--priority")} data-testid="product-card" data-product-slug={product.slug}>
       <div className="product-card__visual">
         <Link href={`/listing/${product.slug}`} className="product-card__image-link" aria-label={`View ${product.title}`}>
-          <ProductArt kind={product.art} title={product.title} color={product.color} accent={product.accent} className="product-card__art" />
+          <ProductArt kind={product.art} title={product.title} color={product.color} accent={product.accent} className="product-card__art" imageSrc={product.imageSrc} imageAlt={product.imageAlt} />
         </Link>
         <div className="product-card__badges">
           <ConditionBadge condition={product.condition} />

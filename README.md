@@ -247,12 +247,12 @@ The project skills encode a reuse gate: search tokens/components/docs, compose e
 ## Known limitations
 
 - Local-only prototype: no production persistence, auth, payment, order, moderation, or real messaging.
-- Uploaded photos are used for live preview but are not saved into the published local listing.
+- Uploaded photos are compressed locally and stored with published listings in browser storage; large-photo fallback behavior is explicit, but there is still no server upload or image CDN.
 - Product likes, reviews, and response times are seed content.
-- Chat has Escape close and initial focus, but not a complete focus trap.
+- Chat traps keyboard focus and restores it to the opener, but still does not provide real message transport.
 - Automated accessibility testing does not replace manual screen-reader use.
 - The with/without-skills experiment is designed but not executed; no productivity improvement is claimed.
-- The gallery demonstrates framing with original vector art rather than real seller photography.
+- Seed listings use original vector art; user-published listings can display a locally stored photo.
 
 ## Documentation
 

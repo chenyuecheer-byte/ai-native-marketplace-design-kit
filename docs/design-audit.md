@@ -231,3 +231,33 @@ That result includes **19 behavior/quality tests** plus **7 final screenshot cap
 ## 8. Conclusion
 
 The final experience resolves the baseline’s missing marketplace architecture, domain content, reusable design system, interaction states, and responsive composition. Verification is based on a running app, real screenshots, automated flows, measured overflow, and axe scans. The remaining limitations are explicit and do not rely on invented production metrics.
+
+## 9. Addendum — 2026-12-09 Portfolio Craft Audit
+
+### Scope
+
+Five routes were captured in production and local development at 390×844, 717×900, 834×1112, and 1440×1000. Screenshots and measured JSON are stored under `docs/screenshots/audit-2026-12-09/`; unredacted local run data is kept outside the public repository.
+
+### Findings and decisions
+
+| ID | Severity | Finding | Evidence | Decision / result |
+| --- | --- | --- | --- | --- |
+| F1 | Medium | At 834px the product grid used two 385px-wide cards, creating a five-row, 6270px mobile-like browse page on a tablet | `local-home-tablet-full.png`; `craft-audit-raw.json` | Switched 821–940px to three columns. After: 252px cards, 5336px page height, 3/3/3/1 card distribution |
+| F2 | High | At 834px listing detail stacked a full-width Gallery above price, seller, and action content | `local-listing-tablet-full.png` | Added a tablet two-column layout: 434px gallery + 324px commercial/sidebar column. After: price and CTA are visible in the first viewport and page height falls from 4355px to 3212px |
+| F3 | High | Published listing photos were discarded after preview; detail and card fell back to category art | Real publish + reload run (`P1-T2-R1`): 0 photo images before and after reload | Photo now compressed in-browser, stored with the listing, rendered in cards/gallery/chat, and falls back to SVG art if data fails |
+| F4 | High | Chat modal focus escaped after four Tab presses and Escape returned focus to unrelated page content | Real keyboard run (`P1-T3-R1`): Tab left dialog at step 5; Shift+Tab left immediately | Added a Tab/Shift+Tab focus loop and restore-to-opener behavior; core-flow keyboard assertions now pass |
+| F5 | Low | Mobile/desktop review confirms fixed navigation overlays viewport content during scroll but final content remains reachable through reserved body padding | Viewport screenshots and token/layout review | Accepted as an intentional fixed-navigation trade-off; no horizontal overflow or inaccessible final content |
+
+### State review
+
+- Loading: skeleton preserves grid dimensions and announces “Finding good things…”.
+- Empty: Explore and Saved both provide a visible recovery action.
+- Error: the Design System catalogue shows error anatomy; route-level error panel provides retry.
+- Success: publish success clearly states the listing is local-only.
+- Disabled: publish controls remain in context and the preceding form guidance explains prerequisites.
+
+### Accessibility result after fixes
+
+- axe WCAG 2.0/2.1 A/AA: five routes, zero violations.
+- Chat keyboard trap and focus restoration covered by `tests/core-flows.spec.ts`.
+- 834px, 717px, 390px and 1440px responsive overflow checks pass after the tablet layout changes.

@@ -21,6 +21,8 @@ export function ProductGallery({ product }: { product: Product }) {
           accent={product.accent}
           className="product-gallery__art"
           large
+          imageSrc={product.imageSrc}
+          imageAlt={product.imageAlt}
         />
         <span className="product-gallery__count">{activeView + 1} / {views.length}</span>
         <button type="button" className="product-gallery__expand" aria-label="Open larger image">
@@ -37,7 +39,7 @@ export function ProductGallery({ product }: { product: Product }) {
             aria-pressed={activeView === index}
             aria-label={`Show ${view.toLowerCase()} view`}
           >
-            <ProductArt kind={product.art} title={`${product.title} ${view}`} color={product.color} accent={product.accent} className="product-gallery__thumb-art" />
+            <ProductArt kind={product.art} title={`${product.title} ${view}`} color={product.color} accent={product.accent} className="product-gallery__thumb-art" imageSrc={product.imageSrc} imageAlt={product.imageAlt} />
             <span>{view}</span>
           </button>
         ))}

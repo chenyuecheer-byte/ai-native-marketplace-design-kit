@@ -134,9 +134,9 @@ Colored field → compositional vector object → subtle texture.
 
 ### Rules
 
-- Original SVG only; no unlicensed marketplace images.
+- Seed products use original SVG art; user-published products may pass a locally compressed browser photo.
 - Use product-specific color and accent values from data.
-- The wrapper exposes an accessible image label; internal SVG is hidden.
+- The wrapper exposes an accessible image label and falls back to original SVG art if stored photo data cannot load.
 - Art must remain recognizable at card, hero, gallery, and success sizes.
 - Do not use product art as the only source of product information.
 
@@ -160,7 +160,7 @@ Colored field → compositional vector object → subtle texture.
 
 ### Responsive
 
-- 4 columns wide, 2 columns compact.
+- 4 columns wide, 3 columns at 821–940px, 2 columns on foldable/mobile.
 - At mobile, hide non-essential recency/rating/negotiability before removing product, condition, seller, price, and location.
 - Titles truncate predictably without hiding the detail route.
 
@@ -197,7 +197,8 @@ Backdrop → title/close → product summary → thread → suggested messages �
 
 - `role="dialog"`, `aria-modal="true"`, accessible title.
 - Escape closes.
-- Focus moves to the close control on open.
+- Focus moves to the close control on open and cycles within the dialog for Tab/Shift+Tab.
+- Focus returns to the triggering control on close.
 - Body scroll locks while open.
 - Suggested messages populate the composer rather than sending immediately.
 
@@ -232,6 +233,7 @@ Details → Price/handover → Review.
 - Each review group links back to edit.
 - Live preview uses the same terminology as buyer-facing cards.
 - Submit only from Review.
+- Selected photos are compressed locally, persisted in browser storage, and fall back to generated art with an explicit warning if storage is unavailable.
 - Success state offers view and restart.
 
 ### State ownership

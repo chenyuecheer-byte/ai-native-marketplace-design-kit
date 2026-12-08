@@ -85,7 +85,8 @@ Used on Explore to combine brand promise, search, social proof, and a product st
 ### Marketplace grid
 
 - Wide: 4 columns.
-- Tablet/foldable/mobile: 2 columns.
+- Tablet (821–940px): 3 columns.
+- Foldable/mobile: 2 columns.
 - Very narrow (<356 px): 1 column.
 - Cards preserve consistent internal anatomy.
 
@@ -164,7 +165,8 @@ Chat is presented as a focused drawer with product context. Suggested messages r
 | `>1240` | Full desktop header, 4-column product grid, split hero |
 | `1080–1240` | Compact header, 3-column product grid |
 | `940–1080` | Sidebar detail remains; product grid begins reducing |
-| `760–940` | Split hero becomes stacked, 2-column grid, detail sidebar collapses |
+| `821–940` | 3-column product grid; listing detail remains a two-column gallery + commercial sidebar |
+| `760–820` | 2-column grid; listing detail collapses to one column |
 | `<=760` | Mobile header/search/menu, fixed tab bar, compact cards, bottom-sheet chat |
 | `600–680` | Foldable-specific grid and hero stage tuning |
 | `<=420` | Reduced hero decoration, compact search and card metadata |
