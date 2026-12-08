@@ -6,6 +6,13 @@ Sift treats design infrastructure as part of the product: reusable tokens and co
 
 > Sift is an independent concept. It is not affiliated with, endorsed by, or presented as Carousell.
 
+
+## Live Demo
+
+**Production:** [https://ai-native-marketplace-design-kit.vercel.app](https://ai-native-marketplace-design-kit.vercel.app)
+
+The production deployment is public and does not require a Vercel account or login.
+
 ![Sift Explore at wide viewport](docs/screenshots/final-home-wide.png)
 
 ## Why this project
@@ -84,6 +91,8 @@ Baseline captures made before the redesign are available in [`docs/screenshots`]
 
 ### Starting point
 
+This project was built from a **self-created Next.js baseline** using AI-assisted development. It is not a clone, copy, or derivative of an existing marketplace codebase.
+
 The provided workspace was an **empty Git repository**:
 
 - no commits;
@@ -95,7 +104,7 @@ A minimal local bootstrap baseline was created and captured for an honest before
 
 ### Original work delivered
 
-All application source, documentation, design tokens, original SVG artwork, demo data, tests, and skills in this repository were created for this task. This includes:
+All application source, documentation, design tokens, original SVG artwork, demo data, tests, and skills in this repository were created for this task. AI tools were used as development assistants for implementation, review, and documentation; the product and deployment decisions were validated through the recorded browser and test evidence. This includes:
 
 - product and design strategy;
 - information architecture and flows;
