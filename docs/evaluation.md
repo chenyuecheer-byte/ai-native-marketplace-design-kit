@@ -85,7 +85,7 @@ Actual full production-build suite: **34 passed** — 24 behavior/quality tests 
 
 This count is a correctness result, not a benchmark or comparison claim.
 
-A separate production console check loaded all six routes at 390 × 844: every route returned HTTP 200 with **0 console errors** and **0 failed resource requests**.
+A separate anonymous production check loaded all six routes: Explore, listing detail, Sell, Saved, Design System and Portfolio each returned HTTP 200 with no login wall, **0 console errors**, **0 page errors** and **0 failed resource requests**. Search for `camera` returned one matching product. Portfolio rendered 10 sections, 12 result rows and all 9 optimized images; 390px Explore and Portfolio had no horizontal overflow.
 
 ## 4. Visual evidence
 

@@ -202,6 +202,29 @@ Marketplace 用户与 Hiring Manager 的阅读目标不同。Hiring Manager 需�
 - 没有用户访谈、转化率、营收或生产用户反馈。
 - 公开页面没有把项目写成 Carousell 官方产品。
 
+## 6. Phase 5：最终验证与部署
+
+### 做了什么
+
+- 在 production build 上串行运行全部测试，避免并行 Playwright artifact 冲突。
+- 34/34 Playwright 测试通过，其中 24 个行为/质量测试和 10 个截图测试。
+- 6 routes × 4 viewports，共 24 个响应式比较全部无横向溢出。
+- axe A/AA 在 Explore、Listing、Sell、Saved、Design System、Portfolio 六个路由均无违规。
+- `pnpm audit --prod` 无已知漏洞。
+- 最终截图全部来自 production build，并禁用 Next dev indicator。
+- Phase 1–5 分别形成独立 commit；验证分支 fast-forward 到 main。
+- Vercel 通过 GitHub 自动部署，production 状态 READY。
+- 全新无 Cookie 浏览器验证六个公网路由均 200、无登录墙、无 console/page/request error。
+- Portfolio 公网页面 10 个章节、12 行结果、9 张图片全部加载；390px 无溢出。
+
+### 部署证据
+
+- GitHub main commit: `6867575`
+- Vercel production: `https://ai-native-marketplace-design-kit.vercel.app`
+- Portfolio: `https://ai-native-marketplace-design-kit.vercel.app/portfolio`
+- 自动部署状态：READY
+- 部署保护：Vercel Authentication 关闭
+
 ## 6. 关键失败与定位过程
 
 ### 6.1 Continue 按钮跳过 Review
