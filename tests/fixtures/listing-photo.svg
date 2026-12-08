@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#D9E7CB"/>
+  <circle cx="600" cy="400" r="260" fill="#172019"/>
+  <circle cx="600" cy="400" r="190" fill="#7F9D68"/>
+  <circle cx="600" cy="400" r="115" fill="#BBD4D6"/>
+  <rect x="80" y="80" width="220" height="90" rx="22" fill="#D7FF77"/>
+  <text x="600" y="805" font-family="Arial, sans-serif" font-size="48" text-anchor="middle" fill="#172019">Olympus Mju II — test photo</text>
+</svg>
