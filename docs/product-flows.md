@@ -120,7 +120,7 @@ A product matches if its title, category, location, description, or tags contain
 
 ### Acceptance criteria
 
-- Desktop sidebar remains visible at wide sizes; mobile summary and action bar replace it below 940 px.
+- Desktop/tablet sidebar remains visible at 821 px and above; mobile summary and action bar replace it below 821 px.
 - Chat can be opened and closed by pointer and keyboard.
 - Listing has a visible condition treatment beyond color.
 - Locally published listings resolve at their generated dynamic route.

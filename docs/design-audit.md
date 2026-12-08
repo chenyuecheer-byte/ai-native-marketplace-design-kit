@@ -222,7 +222,7 @@ That result includes **19 behavior/quality tests** plus **7 final screenshot cap
 ## 7. Remaining audit risks
 
 - The listing gallery uses three framed views of original vector art, not uploaded real photography.
-- Chat does not implement a complete focus trap; it handles initial focus, Escape, and backdrop close.
+- Chat focus is trapped and restored as of the 2026-12-09 craft audit.
 - Local data storage is not encrypted and is not intended for personal or production data.
 - Browser back/forward route transitions were not performance-profiled.
 - Accessibility scans cover automated WCAG rules, not full manual screen-reader testing across Safari/VoiceOver and Chrome/NVDA.

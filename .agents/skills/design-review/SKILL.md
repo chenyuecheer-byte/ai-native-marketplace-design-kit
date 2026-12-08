@@ -40,7 +40,7 @@ Optional:
 5. **Audit component reuse.** Identify duplicated primitives, token drift, one-off spacing, arbitrary colors, and inconsistent radii.
 6. **Audit interaction states.** Check hover, focus-visible, active, disabled, loading, empty, error, success, and offline-looking behavior where relevant.
 7. **Audit responsive behavior.** Confirm grid columns, fixed-nav clearance, sticky action behavior, text wrapping, and zero horizontal overflow.
-8. **Measure accessibility.** Run Playwright plus `@axe-core/playwright` with WCAG A/AA tags. Check keyboard order, dialog behavior, labels, names, and focus visibility.
+8. **Measure accessibility.** Run Playwright plus `@axe-core/playwright` with WCAG A/AA tags. Check keyboard order, dialog focus containment/restoration, labels, names, focus visibility, and that visible control text is contained in the accessible name in the same order.
 9. **Separate observation from inference.** State what was measured and what remains subjective.
 10. **Prioritize findings.** Use severity based on user task impact, not visual preference.
 
@@ -52,6 +52,7 @@ Optional:
 - Do not propose a redesign when a token, spacing, or state fix is sufficient.
 - Keep screenshots of the previous state if comparing changes.
 - Distinguish visual polish from usability or accessibility defects.
+- Treat `label-content-name-mismatch` as a real interaction defect: voice-control and screen-reader users may not be able to invoke the visible control reliably.
 
 ## Output specification
 
@@ -78,9 +79,11 @@ Return:
 
 ## References
 
+- `docs/knowledge-map.md`
 - `docs/design-audit.md`
 - `docs/design-patterns.md`
 - `docs/component-guidelines.md`
 - `tests/core-flows.spec.ts`
 - `tests/responsive.spec.ts`
 - `tests/accessibility.spec.ts`
+- `evaluation/reports/phase2-evaluation.md`

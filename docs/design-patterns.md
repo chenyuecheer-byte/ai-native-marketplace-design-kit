@@ -92,8 +92,8 @@ Used on Explore to combine brand promise, search, social proof, and a product st
 
 ### Split detail
 
-- Above 940 px: gallery and narrative left; commercial summary/seller right.
-- Below 940 px: full-width gallery and product narrative; sticky action bar replaces the desktop summary.
+- 821 px and above: gallery and narrative left; commercial summary/seller right.
+- 820 px and below: full-width gallery and product narrative; sticky action bar replaces the desktop summary.
 - Similar products close the evaluation loop.
 
 ### Progressive publish flow

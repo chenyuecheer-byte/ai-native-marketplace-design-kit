@@ -72,6 +72,7 @@ Return:
 
 ## References
 
+- `docs/knowledge-map.md`
 - `README.md`
 - `docs/product-flows.md`
 - `docs/design-patterns.md`
@@ -79,3 +80,4 @@ Return:
 - `docs/design-audit.md`
 - `docs/evaluation.md`
 - `docs/handover.md`
+- `evaluation/reports/phase2-evaluation.md`

@@ -86,6 +86,12 @@ Optional indicator dot → short label.
 
 The visible text is the accessible name. Decorative dots are hidden from assistive technology.
 
+### Anti-patterns
+
+- Do not set a materially different `aria-label` on a control with visible text. The accessible name must contain the visible label in the same order; this prevents `label-content-name-mismatch` failures for assistive technology and voice control.
+- Do not show a button as enabled when the current state makes the commercial action unavailable; pair a disabled treatment with explanatory copy.
+- Do not encode Sold, condition or availability only through color or a decorative icon.
+
 ## 5. FormField, Input, Textarea
 
 ### Anatomy

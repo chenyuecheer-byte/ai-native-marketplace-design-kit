@@ -25,6 +25,7 @@ Collect automatically when possible:
 - Domain types in `lib/types.ts`.
 - Product rules in `docs/product-flows.md`.
 - Component contracts in `docs/component-guidelines.md`.
+- Source precedence and authority routing in `docs/knowledge-map.md`.
 
 If a detail is unknown, make a conservative prototype assumption and state it in the output. Ask only when the decision changes the product model or would be unsafe to guess.
 
@@ -37,7 +38,7 @@ If a detail is unknown, make a conservative prototype assumption and state it in
 5. **Design the composition.** Use the 4px spacing scale, semantic color roles, the display/UI type split, and existing radius/elevation choices.
 6. **Implement the state model.** Ensure the prototype uses local demo state consistently and does not imply real auth, payment, or message delivery.
 7. **Adapt responsively.** Define mobile, foldable, tablet, and wide behavior. Check fixed navigation and sticky actions.
-8. **Add interaction semantics.** Accessible names, focus behavior, pressed states, validation messaging, and keyboard support are part of the component, not a later polish pass.
+8. **Add interaction semantics.** Accessible names, focus behavior, pressed states, validation messaging, keyboard support, and dialog focus containment are part of the component, not a later polish pass. When a control has visible text, its accessible name must contain that exact visible text in the same order.
 9. **Verify.** Run typecheck, the relevant Playwright flow, the responsive matrix, and axe scans.
 10. **Capture evidence.** When the task benefits from visual review, save screenshots under `docs/screenshots/`.
 
@@ -52,6 +53,8 @@ If a detail is unknown, make a conservative prototype assumption and state it in
 - Keep the Carousell disclaimer visible where the concept is described.
 - Support `prefers-reduced-motion`.
 - Use SGD via `formatPrice()`.
+- Do not override visible control copy with an `aria-label` that omits or materially rephrases it. Use `aria-pressed` for stateful toggles and verify accessible-name/content agreement.
+- For browser-local persistence, implement explicit quota/corrupt-data fallbacks and never imply server persistence.
 
 ## Output specification
 
@@ -74,12 +77,14 @@ Also edit repository files directly when asked to implement, and list every chan
 - Existing visual language remains coherent at all target widths.
 - No horizontal overflow.
 - Keyboard access and visible focus are present for all controls.
+- Axe reports no `label-content-name-mismatch` or other A/AA violations on the changed route.
 - New states have an obvious next step.
 - Relevant automated tests pass.
 - Documentation is updated when behavior or contracts change.
 
 ## References
 
+- `docs/knowledge-map.md`
 - `docs/product-flows.md`
 - `docs/design-patterns.md`
 - `docs/component-guidelines.md`
@@ -87,3 +92,4 @@ Also edit repository files directly when asked to implement, and list every chan
 - `app/globals.css`
 - `lib/data.ts`
 - `lib/types.ts`
+- `evaluation/reports/phase2-evaluation.md` — evidence for the accessible-name rule revision

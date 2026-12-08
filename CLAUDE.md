@@ -6,11 +6,12 @@ Read and follow the repository contract in `AGENTS.md` first. This file adds Cla
 
 For UI work, read:
 
-1. `docs/product-flows.md`
-2. `docs/design-patterns.md`
-3. `docs/component-guidelines.md`
-4. `docs/design-audit.md`
-5. `app/globals.css`
+1. `docs/knowledge-map.md`
+2. `docs/product-flows.md`
+3. `docs/design-patterns.md`
+4. `docs/component-guidelines.md`
+5. `docs/design-audit.md`
+6. `app/globals.css`
 
 ## Project skills
 

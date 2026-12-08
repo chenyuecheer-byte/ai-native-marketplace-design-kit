@@ -169,11 +169,125 @@ The chat drawer handles initial focus and Escape but does not trap Tab focus or 
 
 ## Phase 2 — Real Agent Skills Evaluation
 
-**Status:** Not started. Pre-run protocol will be recorded before any experiment session starts.
+### Task 2.1 — 12-run controlled experiment
+
+**Situation & Objective**
+
+Evaluate whether the project `prototype-generation` Skill improves consistency for T01 sold state, T02 transaction history and T03 saved-search work under a controlled setup.
+
+**Methodology**
+
+- Base commit `9f24fc2`.
+- Codex CLI `0.169.1`, model flag `deepseek-v4.1-flash` for every run.
+- 12 isolated worktrees outside the main repository under `/private/tmp/sift-phase2/worktrees/`.
+- Control removed project Skills and Skill-specific rules and enabled `skip_host_skill_discovery`.
+- Treatment retained project Skills and required `prototype-generation`.
+- External harness ran functional tests, responsive checks, axe, screenshots, static token/reuse metrics and sanitized diffs.
+- Blind evaluator received only anonymous Run IDs, task prompts, metrics and screenshots.
+
+**Failures / corrections**
+
+- First calibration failed because nested worktrees could discover parent `.agents/skills`; discarded.
+- Corrected calibration: Control `NONE`; Treatment discovered all three Skills.
+- One pilot, `R11-pilot`, was excluded because the shared `node_modules` symlink required a common Turbopack root fix. The fix was preloaded for all official runs.
+- Metric harness initially counted numeric responsive column values as failures and mistook `font-family: var(--token)` for raw font usage. Implementation was corrected to match the pre-registered definitions; no run outcome changed.
+- R01 was evaluated after an orchestrator interruption; its implementation was not rerun.
+
+**Results**
+
+- Functional success: Control 6/6; Treatment 6/6.
+- Median reuse: 100% / 100%.
+- Median token compliance: 100% / 100%.
+- Axe violation nodes: Control 0; Treatment 3 (all R03 accessible-name mismatch).
+- Responsive: 20/20 checks in each condition.
+- Blind medium/high findings: Control 1; Treatment 1.
+- Skill evidence: Control 0/6; Treatment 6/6.
+- Median time: Control 276.68s; Treatment 278.67s. R01 is an environment/setup outlier.
+
+**Conclusion**
+
+No evidence in this small sample that the Skill improved the measured outcomes. One Treatment run exposed an actionable accessible-name gap. No production code from experiment worktrees was merged.
+
+**Artifacts**
+
+- `evaluation/reports/phase2-evaluation.md`
+- `evaluation/raw-results/phase2-metrics.json`
+- `evaluation/raw-results/phase2-design-review.json`
+- `evaluation/raw-results/diffs/`
+- private traces: `.eval-private/phase2/`
+
+**Status:** Completed (`P2-T1-R1..R12`).
+
+### Task 2.2 — Skill revision validation
+
+**Situation & Objective**
+
+Convert R03’s `label-content-name-mismatch` failure into an explicit rule in `prototype-generation`, then verify the revised Skill in a separate post-iteration run.
+
+**Methodology**
+
+- Add visible-label/accessibility-name alignment, state-toggle semantics, and local persistence constraints to the Skill.
+- Run one independent post-iteration T03 Treatment session with the revised Skill.
+- Keep this validation separate from the original 12-run results.
+
+**Acceptance Criteria**
+
+- Skill includes a testable accessible-name rule.
+- Post-iteration run passes functional, responsive and axe checks.
+- Result is labeled as post-iteration validation, not part of the comparative sample.
+
+**Result**
+
+- Independent `PV-T03-R1` functional score: 100%.
+- Responsive checks: 4/4.
+- Axe violations: 0.
+- Revised Skill loaded: yes.
+- The accessible-name rule is now explicit and testable.
+
+This is one post-iteration validation only and is excluded from the original 12-run comparison.
+
+**Status:** Completed.
+
+---
 
 ## Phase 3 — Design Knowledge Base
 
-**Status:** Not started.
+### Task 3.1 — Authority map and rule reconciliation
+
+**Situation & Objective**
+
+Product, design, component, evidence and Skill documents had overlapping rules and stale references. Agents need a fast, unambiguous authority path.
+
+**Methodology**
+
+- Add `docs/knowledge-map.md` with normative precedence and task routing.
+- Link it from `AGENTS.md` and `CLAUDE.md`.
+- Reconcile outdated tablet thresholds, chat-focus status, photo persistence and responsive grid statements.
+- Add anti-patterns for visible-label/accessibility-name mismatch, misleading enabled controls, and color-only state.
+- Update the three Skills based on actual Phase 2 evidence.
+
+**Metrics**
+
+- Cross-document conflicts found and resolved.
+- Stale claims removed.
+- Skill rules converted into explicit testable acceptance checks.
+
+**Acceptance Criteria**
+
+- One map locates product, design, component, evaluation and Skill authority.
+- No current document claims the focus trap or photo persistence is missing.
+- The R03 failure has a corresponding Skill rule.
+- No duplicate document is created for an existing concept.
+
+**Result**
+
+- Added knowledge map and updated AGENTS/CLAUDE entry points.
+- Corrected 821/940px listing and 2/3/4 grid language.
+- Removed stale “no focus trap” limitation.
+- Added accessible-name anti-pattern and Skill requirement.
+- Original experiment data remains distinct from the revised-Skill validation.
+
+**Status:** Completed. Post-Skill validation separately recorded as `PV-T03-R1`.
 
 ## Phase 4 — Portfolio Case Study
 

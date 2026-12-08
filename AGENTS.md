@@ -32,7 +32,7 @@ This is a local prototype. Do not add real payments, authentication, a database,
 
 ## Source of truth
 
-Read these before implementing a non-trivial UI change:
+Start with `docs/knowledge-map.md`, then read these before implementing a non-trivial UI change:
 
 - `docs/product-flows.md` — actors, routes, steps, validation, and states.
 - `docs/design-patterns.md` — composition and responsive rules.
@@ -46,6 +46,8 @@ For a task that matches a project skill, read and follow:
 - `.agents/skills/prototype-generation/SKILL.md`
 - `.agents/skills/design-review/SKILL.md`
 - `.agents/skills/design-handover/SKILL.md`
+
+Use the visible-label rule: if a control has visible text, its accessible name must contain that visible text in the same order. Do not override it with an unrelated `aria-label`.
 
 ## Architecture
 
