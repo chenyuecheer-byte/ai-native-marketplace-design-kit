@@ -1,0 +1,487 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..ae4a8bf 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2228,0 +2229,8 @@ legend {
++.saved-header__actions {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: flex-end;
++  gap: var(--space-2);
++}
++
+@@ -2249,0 +2258,142 @@ legend {
++.saved-searches-section {
++  display: grid;
++  gap: var(--space-6);
++}
++
++.saved-searches-intro {
++  display: flex;
++  align-items: flex-end;
++  justify-content: space-between;
++  gap: var(--space-6);
++}
++
++.saved-searches-intro h2 {
++  margin-top: var(--space-2);
++  font-family: var(--font-display);
++  font-size: var(--text-h2);
++  font-weight: 560;
++  letter-spacing: var(--tracking-tight);
++  line-height: var(--leading-heading);
++}
++
++.saved-searches-local {
++  max-width: 460px;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-md);
++  background: var(--color-surface);
++  padding: var(--space-3) var(--space-4);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++}
++
++.saved-searches-local strong {
++  color: var(--color-ink);
++}
++
++.saved-search-grid {
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: var(--space-4);
++}
++
++.saved-search-item {
++  display: flex;
++  flex-direction: column;
++  min-width: 0;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: var(--space-5);
++  box-shadow: var(--shadow-sm);
++  transition:
++    transform var(--duration-fast) var(--ease-out),
++    border-color var(--duration-fast),
++    box-shadow var(--duration-fast);
++}
++
++.saved-search-item:hover {
++  border-color: var(--color-line-strong);
++  box-shadow: var(--shadow-md);
++  transform: translateY(-2px);
++}
++
++.saved-search-item__top,
++.saved-search-item__footer {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.saved-search-item__top {
++  align-items: flex-start;
++}
++
++.saved-search-item__number {
++  color: var(--color-ink-faint);
++  font-family: var(--font-display);
++  font-size: var(--text-sm);
++  font-weight: 650;
++  letter-spacing: 0.08em;
++}
++
++.saved-search-item__content {
++  flex: 1;
++  margin-top: var(--space-6);
++}
++
++.saved-search-item__content h2 {
++  font-family: var(--font-display);
++  font-size: var(--text-h3);
++  font-weight: 580;
++  letter-spacing: -0.035em;
++  line-height: var(--leading-heading);
++}
++
++.saved-search-item__query {
++  display: flex;
++  align-items: center;
++  gap: var(--space-2);
++  min-width: 0;
++  margin-top: var(--space-4);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-sm);
++  background: var(--color-paper);
++  padding: var(--space-3);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++  overflow-wrap: anywhere;
++}
++
++.saved-search-item__query svg {
++  flex: 0 0 auto;
++  color: var(--color-ink);
++}
++
++.saved-search-item__query q {
++  color: var(--color-ink);
++  font-weight: 680;
++}
++
++.saved-search-item__filters {
++  display: flex;
++  flex-wrap: wrap;
++  gap: var(--space-2);
++  margin: var(--space-4) 0 0;
++  padding: 0;
++  list-style: none;
++}
++
++.saved-search-item__footer {
++  flex-wrap: wrap;
++  margin-top: var(--space-5);
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.saved-search-toggle {
++  flex: 1 1 185px;
++  margin-top: 0;
++  padding: var(--space-2) var(--space-3);
++}
++
+@@ -4860,0 +5011,8 @@ legend {
++
++  .saved-search-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .saved-searches-intro {
++    align-items: flex-start;
++  }
+@@ -5738,0 +5897,18 @@ legend {
++  .saved-header__actions {
++    width: 100%;
++    justify-content: flex-start;
++  }
++
++  .saved-header__actions .ui-button {
++    flex: 1 1 auto;
++  }
++
++  .saved-searches-intro {
++    display: grid;
++    gap: var(--space-4);
++  }
++
++  .saved-searches-local {
++    max-width: none;
++  }
++
+@@ -6021,0 +6198,6 @@ legend {
++@media (max-width: 680px) {
++  .saved-search-grid {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
++
+@@ -6074,0 +6257,10 @@ legend {
++  .saved-search-item__footer {
++    flex-direction: column;
++    align-items: stretch;
++  }
++
++  .saved-search-toggle,
++  .saved-search-item__footer > .ui-button {
++    width: 100%;
++  }
++
+diff --git a/app/saved-searches/page.tsx b/app/saved-searches/page.tsx
+new file mode 100644
+index 0000000..ca58727
+--- /dev/null
++++ b/app/saved-searches/page.tsx
+@@ -0,0 +1,11 @@
++import type { Metadata } from "next";
++import { SavedSearchesPage } from "@/components/saved/saved-searches-page";
++
++export const metadata: Metadata = {
++  title: "Saved searches",
++  description: "Manage browser-local saved searches and demo alert preferences on Sift.",
++};
++
++export default function SavedSearchesRoute() {
++  return <SavedSearchesPage />;
++}
+diff --git a/components/layout/site-header.tsx b/components/layout/site-header.tsx
+index 0de4eb9..7402a0a 100644
+--- a/components/layout/site-header.tsx
++++ b/components/layout/site-header.tsx
+@@ -95 +95 @@ export function SiteHeader() {
+-        <Link href="/saved" className={cn(pathname === "/saved" && "is-active")}>
++        <Link href="/saved" className={cn(pathname.startsWith("/saved") && "is-active")}>
+diff --git a/components/saved/saved-page.tsx b/components/saved/saved-page.tsx
+index 99c3521..4b5d50d 100644
+--- a/components/saved/saved-page.tsx
++++ b/components/saved/saved-page.tsx
+@@ -4 +4 @@ import Link from "next/link";
+-import { ArrowRight, Heart, Search, Trash2 } from "lucide-react";
++import { ArrowRight, Bell, Heart, Search, Trash2 } from "lucide-react";
+@@ -24 +24,4 @@ export function SavedPage() {
+-          <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} /> Keep exploring</Link>
++          <div className="saved-header__actions">
++            <Link href="/saved-searches" className={buttonClass({ variant: "secondary", size: "md" })}><Bell size={16} aria-hidden="true" /> Saved searches</Link>
++            <Link href="/" className={buttonClass({ variant: "ghost", size: "md" })}><Search size={16} aria-hidden="true" /> Keep exploring</Link>
++          </div>
+diff --git a/components/saved/saved-searches-page.tsx b/components/saved/saved-searches-page.tsx
+new file mode 100644
+index 0000000..e47856b
+--- /dev/null
++++ b/components/saved/saved-searches-page.tsx
+@@ -0,0 +1,138 @@
++"use client";
++
++import { useEffect, useState } from "react";
++import Link from "next/link";
++import { ArrowRight, Bell, Heart, Search } from "lucide-react";
++import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
++import { buttonClass } from "@/components/ui/button";
++import { savedSearches } from "@/lib/data";
++
++const ALERT_PREFERENCES_KEY = "sift:saved-search-alerts";
++
++function defaultAlertPreferences() {
++  return Object.fromEntries(
++    savedSearches.map((search) => [search.id, search.alertEnabled]),
++  ) as Record<string, boolean>;
++}
++
++export function SavedSearchesPage() {
++  const { notify } = useMarketplace();
++  const [alertPreferences, setAlertPreferences] = useState<Record<string, boolean>>(defaultAlertPreferences);
++
++  useEffect(() => {
++    try {
++      const storedPreferences = window.localStorage.getItem(ALERT_PREFERENCES_KEY);
++      if (!storedPreferences) return;
++
++      const parsed = JSON.parse(storedPreferences) as Record<string, unknown>;
++      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
++
++      setAlertPreferences(
++        Object.fromEntries(
++          savedSearches.map((search) => [
++            search.id,
++            typeof parsed[search.id] === "boolean" ? parsed[search.id] : search.alertEnabled,
++          ]),
++        ) as Record<string, boolean>,
++      );
++    } catch {
++      notify("Browser-local alert preferences could not be read. Demo defaults are still available.", "error");
++    }
++  }, [notify]);
++
++  const updateAlertPreference = (id: string, enabled: boolean) => {
++    const nextPreferences = { ...alertPreferences, [id]: enabled };
++    setAlertPreferences(nextPreferences);
++
++    try {
++      window.localStorage.setItem(ALERT_PREFERENCES_KEY, JSON.stringify(nextPreferences));
++    } catch {
++      notify("This alert preference will apply for the current visit because browser storage is unavailable.", "error");
++    }
++  };
++
++  return (
++    <div className="saved-page saved-searches-page">
++      <div className="container">
++        <header className="saved-header saved-searches-header">
++          <div>
++            <span className="eyebrow"><Bell size={14} aria-hidden="true" /> Keep an eye out</span>
++            <h1>Saved searches</h1>
++            <p>Pick up where you left off, adjust demo alerts and rerun the searches that matter to you.</p>
++          </div>
++          <div className="saved-header__actions">
++            <Link href="/saved" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Heart size={16} aria-hidden="true" /> Saved finds
++            </Link>
++            <Link href="/" className={buttonClass({ variant: "ghost", size: "md" })}>
++              <Search size={16} aria-hidden="true" /> Keep exploring
++            </Link>
++          </div>
++        </header>
++
++        <section className="saved-searches-section" aria-labelledby="saved-searches-list-heading">
++          <div className="saved-searches-intro">
++            <div>
++              <span className="eyebrow">Your search shelf</span>
++              <h2 id="saved-searches-list-heading">Ready when you are</h2>
++            </div>
++            <p className="saved-searches-local">
++              <strong>Browser-local demo data.</strong> Alert preferences are stored in this browser only; no account or server sync is used.
++            </p>
++          </div>
++
++          <div className="saved-search-grid" data-testid="saved-search-grid">
++            {savedSearches.map((search, index) => {
++              const alertEnabled = alertPreferences[search.id] ?? search.alertEnabled;
++
++              return (
++                <article className="saved-search-item" data-testid="saved-search-item" key={search.id}>
++                  <div className="saved-search-item__top">
++                    <Badge tone="neutral">Saved query</Badge>
++                    <span className="saved-search-item__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
++                  </div>
++
++                  <div className="saved-search-item__content">
++                    <h2>{search.label}</h2>
++                    <p className="saved-search-item__query">
++                      <Search size={15} aria-hidden="true" />
++                      <span className="sr-only">Search query: </span>
++                      <q>{search.query}</q>
++                    </p>
++                    <ul className="saved-search-item__filters" aria-label={`Filters for ${search.label}`}>
++                      {search.filters.map((filter) => <li key={filter}><Badge tone="neutral">{filter}</Badge></li>)}
++                    </ul>
++                  </div>
++
++                  <div className="saved-search-item__footer">
++                    <label className="toggle-row saved-search-toggle">
++                      <span>
++                        <strong>New-match alerts</strong>
++                        <small>{alertEnabled ? "On · demo only" : "Off"}</small>
++                      </span>
++                      <input
++                        type="checkbox"
++                        checked={alertEnabled}
++                        onChange={(event) => updateAlertPreference(search.id, event.target.checked)}
++                        aria-label={`New-match alerts for ${search.label}`}
++                      />
++                      <span className="toggle-row__track" aria-hidden="true"><span /></span>
++                    </label>
++
++                    <Link
++                      href={`/?q=${encodeURIComponent(search.query)}`}
++                      className={buttonClass({ variant: index === 0 ? "primary" : "secondary", size: "md" })}
++                    >
++                      Run search <ArrowRight size={16} aria-hidden="true" />
++                    </Link>
++                  </div>
++                </article>
++              );
++            })}
++          </div>
++        </section>
++      </div>
++    </div>
++  );
++}
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..ec6901e 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -23,0 +24 @@
++| SavedSearchesPage | `components/saved/saved-searches-page.tsx` | Seeded saved-search management and local alert preferences | Stable prototype |
+diff --git a/docs/handover.md b/docs/handover.md
+index db07acd..b60d0d7 100644
+--- a/docs/handover.md
++++ b/docs/handover.md
+@@ -16,0 +17 @@ The project started from an empty repository. No upstream starter code is includ
++| `/saved-searches` | Seeded saved-search management and browser-local alert preferences | `SavedSearchesPage` |
+@@ -27,0 +29 @@ app/
++  saved-searches/page.tsx     Saved-search management route
+@@ -60,0 +63 @@ lib/
++- `sift:saved-search-alerts`
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..2c15334 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -30,0 +31 @@ The MVP is intentionally local:
++/saved-searches           Browser-local saved searches and demo alert preferences
+@@ -197 +198,29 @@ Displays title, condition, price, location, and handover summary. Each group has
+-## 7. Global state model
++## 7. Flow D — Saved searches
++
++### Entry points
++
++- “Saved searches” action on `/saved`.
++- Direct `/saved-searches` URL.
++
++### Steps
++
++1. User reviews seeded search labels, query terms and filter summaries.
++2. User turns new-match alert preferences on or off for a saved search.
++3. User activates `Run search` to return to Explore with the selected query in `?q=`.
++
++### Local-only behavior
++
++- Saved-search content is demo data.
++- Alert preferences persist in `localStorage` under `sift:saved-search-alerts`.
++- No alert is sent externally and no account or server sync is implied.
++- If browser storage is unavailable, the preference remains active for the current visit and feedback explains the limitation.
++
++### Acceptance criteria
++
++- At least three saved searches appear in the responsive grid.
++- The grid is two columns at 834px and one column at 390px.
++- Every saved search exposes a visible query label, alert toggle and `Run search` action.
++- `Run search` preserves the selected query in the Explore URL.
++- The page has no horizontal overflow at 390px or 834px.
++
++## 8. Global state model
+@@ -211 +240 @@ type MarketplaceState = {
+-## 8. Cross-flow edge cases
++## 9. Cross-flow edge cases
+@@ -220 +249 @@ type MarketplaceState = {
+-## 9. Non-goals
++## 10. Non-goals
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..4be1497 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1 +1 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, SavedSearch, Seller } from "@/lib/types";
+@@ -302,0 +303,24 @@ export const products: Product[] = [
++export const savedSearches: SavedSearch[] = [
++  {
++    id: "search-001",
++    label: "Vintage film cameras",
++    query: "film camera",
++    filters: ["Electronics", "Under S$200", "Central Singapore"],
++    alertEnabled: true,
++  },
++  {
++    id: "search-002",
++    label: "Reading chair refresh",
++    query: "reading chair",
++    filters: ["Furniture", "Good condition", "Pick-up"],
++    alertEnabled: false,
++  },
++  {
++    id: "search-003",
++    label: "Studio listening setups",
++    query: "studio headphones",
++    filters: ["Audio", "Like new", "Postable"],
++    alertEnabled: true,
++  },
++];
++
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..2e01dab 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -73,0 +74,8 @@ export type PublishedListingInput = {
++
++export type SavedSearch = {
++  id: string;
++  label: string;
++  query: string;
++  filters: string[];
++  alertEnabled: boolean;
++};

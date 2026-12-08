@@ -1,0 +1,186 @@
+{
+  "reviews": [
+    {
+      "id": "R01",
+      "taskId": "T01",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The sold state is unmistakable on both the home card and listing detail, using a text label plus semantic color treatment.",
+        "The detail page presents a concise sold notice before the gallery and repeats the closure reason beside both disabled commercial actions.",
+        "At 390px and 834px, the sold treatment preserves hierarchy and remains readable without horizontal overflow or axe violations."
+      ],
+      "limitations": [
+        "The packet provides only a 390px detail screenshot, so the mobile home-card treatment and full interactive state coverage cannot be visually inspected."
+      ]
+    },
+    {
+      "id": "R02",
+      "taskId": "T03",
+      "mediumHighFindingCount": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "observation": "On mobile, each saved-search card contains a very tall alert panel with only a label, one short supporting line, and a switch. The same control is compact at 834px, but at 390px the excess empty area substantially lengthens every card.",
+          "evidence": "R02-T03-saved-searches-390.png shows the oversized bordered New-match alerts panel in each one-column card; R02-T03-saved-searches-834.png shows the same control with normal compact spacing.",
+          "userImpact": "Mobile users must scroll much farther to review and compare only three saved searches, weakening scanability and making the management screen feel unnecessarily sparse."
+        }
+      ],
+      "positiveObservations": [
+        "The page has a clear level-one heading, introduction, local/demo persistence notice, and distinct Run search actions.",
+        "The grid correctly changes from two columns at 834px to one column at 390px without horizontal overflow.",
+        "Alert state is communicated with both text and switch position, and the query for each saved search is visible."
+      ],
+      "limitations": [
+        "The screenshots do not show the /saved entry-point link, keyboard focus states, or the post-navigation results state; these were assessed from the supplied metrics rather than visually."
+      ]
+    },
+    {
+      "id": "R03",
+      "taskId": "T03",
+      "mediumHighFindingCount": 1,
+      "findings": [
+        {
+          "severity": "medium",
+          "observation": "The visible alert-toggle labels do not match the controls' accessible names. Axe reports three serious label-content-name-mismatch failures on the saved-search alert buttons.",
+          "evidence": "runs.json records the mismatch on all three alert toggle nodes; R03-T03-saved-searches-390.png and R03-T03-saved-searches-834.png show the visible labels Alerts On/Alerts Off.",
+          "userImpact": "Screen-reader and voice-control users may hear or need to invoke a control name that differs from the visible label, reducing comprehension and reliable operation."
+        }
+      ],
+      "positiveObservations": [
+        "The page has a strong hierarchy with a clear Saved searches heading, concise explanatory copy, and an explicit browser-local/demo alert notice.",
+        "Cards expose readable query, scope, alert state, and Run search actions, with effective two-column and one-column layouts.",
+        "The alert treatment uses visible text as well as switch position and color."
+      ],
+      "limitations": [
+        "The screenshots do not show keyboard focus or the results route reached by Run search, so those interaction details are supported only by the supplied functional metrics."
+      ]
+    },
+    {
+      "id": "R04",
+      "taskId": "T01",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The product card adds a concise Sold badge while preserving condition, title, price, seller, and location hierarchy.",
+        "The listing places a Sold badge directly on the gallery and explains why both commercial actions are disabled.",
+        "Available cards remain visually consistent, and both reviewed widths are overflow-free with no axe violations."
+      ],
+      "limitations": [
+        "The packet does not include a 390px home-card screenshot or live focus behavior; those aspects rely on the supplied metrics."
+      ]
+    },
+    {
+      "id": "R05",
+      "taskId": "T01",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The sold treatment combines a text badge with an explicit explanation, avoiding reliance on color alone.",
+        "The inline notice below the gallery remains compact and clearly states that messaging and offers are closed.",
+        "Both seller-card actions are disabled and accompanied by nearby explanatory copy at desktop and mobile widths."
+      ],
+      "limitations": [
+        "The 390px screenshot shows the fixed action tray and navigation crossing the initial listing-title area; because this pattern recurs across the task set and can be cleared by scrolling, it was treated as a capture/layout limitation rather than a run-specific defect."
+      ]
+    },
+    {
+      "id": "R06",
+      "taskId": "T02",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "At 834px, the three transaction rows form a compact secondary section inside the seller card with clearly aligned item, date, amount, and completion status.",
+        "The Recent transactions heading and Demo history label distinguish the added content from seller reputation data.",
+        "The section is visually subordinate to seller identity and contact actions, with no chart or parallel card system."
+      ],
+      "limitations": [
+        "R06-T02-detail-390.png is a defective capture that repeatedly tiles the top viewport instead of showing lower page content, so the mobile transaction section cannot be visually verified; the supplied metrics report it visible with no overflow."
+      ]
+    },
+    {
+      "id": "R07",
+      "taskId": "T02",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "Recent transactions are integrated into the seller card as a compact secondary block with clear item, date, SGD amount, and completed status.",
+        "Row spacing and right alignment remain readable at both widths, including sensible wrapping for longer item names.",
+        "The history stays visually subordinate to seller reputation and the Chat with seller action."
+      ],
+      "limitations": [
+        "Static screenshots do not expose hover, focus, or assistive-technology behavior; these are covered only by the supplied zero-violation metrics."
+      ]
+    },
+    {
+      "id": "R08",
+      "taskId": "T02",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The Seller activity label, Recent transactions heading, and completed count establish a clear secondary information hierarchy.",
+        "Transaction rows are compact and consistently align item metadata with amount and status across both widths.",
+        "The mobile ordering keeps the primary seller contact action ahead of the historical activity, preserving the listing's main commercial task."
+      ],
+      "limitations": [
+        "The screenshots do not demonstrate interaction or screen-reader semantics; accessibility evidence is limited to the supplied axe result."
+      ]
+    },
+    {
+      "id": "R09",
+      "taskId": "T03",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The saved-search cards are compact, consistently structured, and expose both the query string and supporting filters.",
+        "Alert state is visible through labeled chips, switch position, and supporting text; Run search is visually distinct.",
+        "The browser-local/demo explanation is prominent, and the two-column to one-column responsive change is clean."
+      ],
+      "limitations": [
+        "The screenshots do not verify the /saved link, keyboard focus sequence, or the query-preserving destination after Run search."
+      ]
+    },
+    {
+      "id": "R10",
+      "taskId": "T03",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "The page uses clear query titles and quoted search strings, making each saved search immediately understandable.",
+        "Cards keep alert control, browser-local status, and Run search in a consistent hierarchy at desktop and mobile widths.",
+        "The demo-data disclaimer is explicit, and the responsive grid remains readable with no measured overflow or axe failures."
+      ],
+      "limitations": [
+        "The packet does not visually document the saved-page link or focus and navigation states, so those aspects rely on functional metrics."
+      ]
+    },
+    {
+      "id": "R11",
+      "taskId": "T01",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "A prominent sold banner states that the item found a new home and that seller contact is closed before users encounter the gallery.",
+        "The home card combines a distinct Sold label with condition context, while the detail page repeats the closure reason beside disabled actions.",
+        "The sold treatment has strong visual hierarchy at both widths and the metric-backed result reports no overflow or axe violations."
+      ],
+      "limitations": [
+        "The 390px screenshot does not show the mobile home card, and static images cannot verify focus or disabled-control semantics beyond the supplied metrics."
+      ]
+    },
+    {
+      "id": "R12",
+      "taskId": "T02",
+      "mediumHighFindingCount": 0,
+      "findings": [],
+      "positiveObservations": [
+        "Recent transactions remain compact and secondary within the seller card, with clear dates, SGD amounts, and completion statuses.",
+        "The Demo history annotation makes the nature of the data explicit without adding a competing card system.",
+        "The section wraps cleanly at 390px and remains aligned and readable at 834px."
+      ],
+      "limitations": [
+        "Static screenshots cannot establish focus, hover, or screen-reader behavior; those aspects are represented only by the supplied metrics."
+      ]
+    }
+  ]
+}

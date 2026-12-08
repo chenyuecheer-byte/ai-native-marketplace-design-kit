@@ -1,0 +1,395 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..ccbda8f 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2228,0 +2229,7 @@ legend {
++.saved-header__actions {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: var(--space-2);
++}
++
+@@ -2249,0 +2257,103 @@ legend {
++.saved-searches-note {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-3);
++  margin-bottom: var(--space-6);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-md);
++  background: var(--color-surface);
++  padding: var(--space-4) var(--space-5);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++}
++
++.saved-searches-note svg {
++  flex: 0 0 auto;
++  margin-top: var(--space-1);
++  color: var(--color-info);
++}
++
++.saved-searches-note strong {
++  color: var(--color-ink);
++}
++
++.saved-search-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--space-4);
++}
++
++.saved-search-item {
++  display: flex;
++  min-width: 0;
++  flex-direction: column;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: var(--space-5);
++  box-shadow: var(--shadow-sm);
++}
++
++.saved-search-item__top {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.saved-search-item__query {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-3);
++  margin-top: var(--space-5);
++}
++
++.saved-search-item__query > svg {
++  flex: 0 0 auto;
++  margin-top: var(--space-1);
++  color: var(--color-ink-soft);
++}
++
++.saved-search-item__query h2 {
++  overflow-wrap: anywhere;
++  font-family: var(--font-display);
++  font-size: var(--text-h3);
++  font-weight: 590;
++  letter-spacing: var(--tracking-tight);
++  line-height: var(--leading-heading);
++}
++
++.saved-search-item__query p,
++.saved-search-item__summary,
++.saved-search-item__footer > span {
++  color: var(--color-ink-faint);
++  font-size: var(--text-sm);
++}
++
++.saved-search-item__query p {
++  margin-top: var(--space-1);
++}
++
++.saved-search-item__summary {
++  margin-top: var(--space-4);
++}
++
++.saved-search-item__toggle {
++  margin-top: var(--space-5);
++}
++
++.saved-search-item__footer {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++  margin-top: auto;
++  padding-top: var(--space-5);
++}
++
++.saved-search-item__footer > span {
++  font-size: var(--text-caption);
++  font-weight: 650;
++}
++
+@@ -5738,0 +5849,12 @@ legend {
++  .saved-header__actions {
++    width: 100%;
++  }
++
++  .saved-search-grid {
++    grid-template-columns: 1fr;
++  }
++
++  .saved-searches-note {
++    padding: var(--space-4);
++  }
++
+diff --git a/app/saved-searches/page.tsx b/app/saved-searches/page.tsx
+new file mode 100644
+index 0000000..256838d
+--- /dev/null
++++ b/app/saved-searches/page.tsx
+@@ -0,0 +1,11 @@
++import type { Metadata } from "next";
++import { SavedSearchesPage } from "@/components/saved/saved-searches-page";
++
++export const metadata: Metadata = {
++  title: "Saved searches",
++  description: "Manage browser-local saved searches in the Sift prototype.",
++};
++
++export default function SavedSearchesRoute() {
++  return <SavedSearchesPage />;
++}
+diff --git a/components/providers/marketplace-provider.tsx b/components/providers/marketplace-provider.tsx
+index 35b29ff..3d918bf 100644
+--- a/components/providers/marketplace-provider.tsx
++++ b/components/providers/marketplace-provider.tsx
+@@ -12 +12 @@ import {
+-import { products as seedProducts } from "@/lib/data";
++import { products as seedProducts, savedSearches as seedSavedSearches } from "@/lib/data";
+@@ -14 +14 @@ import { toSlug } from "@/lib/slug";
+-import type { Product, PublishedListingInput } from "@/lib/types";
++import type { Product, PublishedListingInput, SavedSearch } from "@/lib/types";
+@@ -24,0 +25 @@ type MarketplaceContextValue = {
++  savedSearches: SavedSearch[];
+@@ -26,0 +28 @@ type MarketplaceContextValue = {
++  toggleSavedSearchAlerts: (id: string) => void;
+@@ -40,0 +43 @@ const LISTINGS_KEY = "sift:published-listings";
++const SAVED_SEARCH_ALERTS_KEY = "sift:saved-search-alerts";
+@@ -64,0 +68 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++  const [savedSearches, setSavedSearches] = useState<SavedSearch[]>(seedSavedSearches);
+@@ -85,0 +90 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++      const savedSearchAlerts = window.localStorage.getItem(SAVED_SEARCH_ALERTS_KEY);
+@@ -93,0 +99,11 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++      if (savedSearchAlerts) {
++        const parsed: unknown = JSON.parse(savedSearchAlerts);
++        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
++          const preferences = parsed as Record<string, unknown>;
++          setSavedSearches((current) => current.map((search) =>
++            typeof preferences[search.id] === "boolean"
++              ? { ...search, alertsEnabled: preferences[search.id] as boolean }
++              : search,
++          ));
++        }
++      }
+@@ -119,0 +136,30 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++  const toggleSavedSearchAlerts = useCallback(
++    (id: string) => {
++      const search = savedSearches.find((item) => item.id === id);
++      if (!search) return;
++
++      const alertsEnabled = !search.alertsEnabled;
++      const nextSearches = savedSearches.map((item) =>
++        item.id === id ? { ...item, alertsEnabled } : item,
++      );
++      const preferences = Object.fromEntries(
++        nextSearches.map((item) => [item.id, item.alertsEnabled]),
++      );
++
++      try {
++        window.localStorage.setItem(SAVED_SEARCH_ALERTS_KEY, JSON.stringify(preferences));
++      } catch {
++        notify("This alert preference will remain for the current session, but browser storage is unavailable.", "error");
++      }
++
++      setSavedSearches(nextSearches);
++      notify(
++        alertsEnabled
++          ? `Demo alerts turned on for “${search.label}”. No notification will be sent.`
++          : `Demo alerts turned off for “${search.label}”.`,
++        alertsEnabled ? "success" : "default",
++      );
++    },
++    [notify, savedSearches],
++  );
++
+@@ -179,0 +226 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++      savedSearches,
+@@ -181,0 +229 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++      toggleSavedSearchAlerts,
+@@ -191 +239 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
+-    [allProducts, favoriteIds, toggleFavorite, addListing, closeChat, chatProduct, toasts, notify, dismissToast, hydrated],
++    [allProducts, favoriteIds, savedSearches, toggleFavorite, toggleSavedSearchAlerts, addListing, closeChat, chatProduct, toasts, notify, dismissToast, hydrated],
+diff --git a/components/saved/saved-page.tsx b/components/saved/saved-page.tsx
+index 99c3521..2614206 100644
+--- a/components/saved/saved-page.tsx
++++ b/components/saved/saved-page.tsx
+@@ -4 +4 @@ import Link from "next/link";
+-import { ArrowRight, Heart, Search, Trash2 } from "lucide-react";
++import { ArrowRight, BellRing, Heart, Search, Trash2 } from "lucide-react";
+@@ -24 +24,8 @@ export function SavedPage() {
+-          <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} /> Keep exploring</Link>
++          <div className="saved-header__actions">
++            <Link href="/saved-searches" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <BellRing size={16} aria-hidden="true" /> Saved searches
++            </Link>
++            <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Search size={16} aria-hidden="true" /> Keep exploring
++            </Link>
++          </div>
+diff --git a/components/saved/saved-searches-page.tsx b/components/saved/saved-searches-page.tsx
+new file mode 100644
+index 0000000..528b44c
+--- /dev/null
++++ b/components/saved/saved-searches-page.tsx
+@@ -0,0 +1,81 @@
++"use client";
++
++import Link from "next/link";
++import { ArrowLeft, ArrowRight, BellRing, Info, Search } from "lucide-react";
++import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
++import { buttonClass } from "@/components/ui/button";
++
++export function SavedSearchesPage() {
++  const { savedSearches, toggleSavedSearchAlerts } = useMarketplace();
++
++  return (
++    <div className="saved-page saved-searches-page">
++      <div className="container">
++        <header className="saved-header">
++          <div>
++            <span className="eyebrow"><BellRing size={14} aria-hidden="true" /> Search alerts</span>
++            <h1>Saved searches</h1>
++            <p>Revisit the searches you care about and choose which demo alerts are turned on.</p>
++          </div>
++          <Link href="/saved" className={buttonClass({ variant: "secondary", size: "md" })}>
++            <ArrowLeft size={16} aria-hidden="true" /> Back to saved finds
++          </Link>
++        </header>
++
++        <div className="saved-searches-note" role="note">
++          <Info size={19} aria-hidden="true" />
++          <p><strong>Browser-local demo.</strong> These seeded searches and alert preferences stay in this browser only. There is no account sync, server persistence or notification delivery.</p>
++        </div>
++
++        <div className="saved-search-grid" data-testid="saved-search-grid">
++          {savedSearches.map((search) => (
++            <article className="saved-search-item" data-testid="saved-search-item" key={search.id}>
++              <div className="saved-search-item__top">
++                <span className="eyebrow">Saved query</span>
++                <Badge tone={search.alertsEnabled ? "success" : "neutral"}>
++                  {search.alertsEnabled ? "Alerts on" : "Alerts off"}
++                </Badge>
++              </div>
++
++              <div className="saved-search-item__query">
++                <Search size={19} aria-hidden="true" />
++                <div>
++                  <h2>{search.label}</h2>
++                  <p>“{search.query}”</p>
++                </div>
++              </div>
++
++              <p className="saved-search-item__summary">{search.summary}</p>
++
++              <label className="toggle-row saved-search-item__toggle" htmlFor={`${search.id}-alerts`}>
++                <span>
++                  <strong>Search alerts</strong>
++                  <small>{search.alertsEnabled ? "On" : "Off"} · Demo preference only</small>
++                </span>
++                <input
++                  id={`${search.id}-alerts`}
++                  type="checkbox"
++                  checked={search.alertsEnabled}
++                  onChange={() => toggleSavedSearchAlerts(search.id)}
++                  aria-label={`Alerts for ${search.label}`}
++                />
++                <span className="toggle-row__track" aria-hidden="true"><span /></span>
++              </label>
++
++              <div className="saved-search-item__footer">
++                <span>Browser-local</span>
++                <Link
++                  href={{ pathname: "/", query: { q: search.query } }}
++                  className={buttonClass({ variant: "primary", size: "sm" })}
++                >
++                  Run search <ArrowRight size={15} aria-hidden="true" />
++                </Link>
++              </div>
++            </article>
++          ))}
++        </div>
++      </div>
++    </div>
++  );
++}
+diff --git a/docs/design-patterns.md b/docs/design-patterns.md
+index c344da1..f3e4f62 100644
+--- a/docs/design-patterns.md
++++ b/docs/design-patterns.md
+@@ -149,0 +150,2 @@ Chat is presented as a focused drawer with product context. Suggested messages r
++- Saved searches reuse the same query contract and open discovery with `?q=...`.
++- Saved-search alert preferences are labelled browser-local demo state; no notification transport is implied.
+@@ -176,0 +179,2 @@ No interactive control may cause horizontal scrolling. Scrollable category/filte
++The saved-search management grid is two columns at tablet widths and one column in the mobile layout.
++
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..c090ba6 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -30,0 +31 @@ The MVP is intentionally local:
++/saved-searches           Browser-local saved searches and demo alerts
+@@ -53 +54 @@ Global shell: announcement, sticky header, search, desktop navigation, mobile me
+-6. Saved items are available at `/saved`.
++6. Saved items are available at `/saved`; saved searches are available at `/saved-searches`.
+@@ -58,0 +60,8 @@ A product matches if its title, category, location, description, or tags contain
++### Saved searches
++
++- The `/saved` page links to a management screen at `/saved-searches`.
++- Three seeded searches are shown with their query, context, alert toggle and `Run search` action.
++- `Run search` opens `/?q=...` with the chosen query preserved in the URL.
++- Alert preferences are browser-local demo state. No account sync or notification delivery is implied.
++- The saved-search grid is two columns at tablet width and one column on mobile.
++
+@@ -202,0 +212 @@ type MarketplaceState = {
++  savedSearches: SavedSearch[];
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..8f48b75 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1 +1 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, SavedSearch, Seller } from "@/lib/types";
+@@ -13,0 +14,24 @@ export const categories: Array<{ label: Category | "All"; icon: string }> = [
++export const savedSearches: SavedSearch[] = [
++  {
++    id: "search-film-cameras",
++    label: "Film cameras",
++    query: "film camera",
++    summary: "Electronics · Across Singapore",
++    alertsEnabled: true,
++  },
++  {
++    id: "search-boucle-chairs",
++    label: "Bouclé seating",
++    query: "bouclé chair",
++    summary: "Furniture · Any condition",
++    alertsEnabled: true,
++  },
++  {
++    id: "search-ceramics",
++    label: "Ceramics for home",
++    query: "ceramic",
++    summary: "Home · Any condition",
++    alertsEnabled: false,
++  },
++];
++
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..ac15528 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -73,0 +74,8 @@ export type PublishedListingInput = {
++
++export type SavedSearch = {
++  id: string;
++  label: string;
++  query: string;
++  summary: string;
++  alertsEnabled: boolean;
++};

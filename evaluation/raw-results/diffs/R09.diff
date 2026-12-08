@@ -1,0 +1,407 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..8d97909 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2249,0 +2250,134 @@ legend {
++.saved-header__actions {
++  display: flex;
++  flex: 0 0 auto;
++  flex-wrap: wrap;
++  justify-content: flex-end;
++  gap: var(--space-2);
++}
++
++.saved-search-note {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-4);
++  margin-bottom: var(--space-6);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: var(--space-5);
++}
++
++.saved-search-note__icon {
++  display: grid;
++  flex: 0 0 auto;
++  width: var(--space-7);
++  height: var(--space-7);
++  place-items: center;
++  border-radius: 50%;
++  background: var(--color-info-soft);
++  color: var(--color-info);
++}
++
++.saved-search-note h2 {
++  font-size: var(--text-body);
++  font-weight: 720;
++}
++
++.saved-search-note p {
++  max-width: 60ch;
++  margin-top: var(--space-1);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++}
++
++.saved-search-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--space-5);
++}
++
++.saved-search-card {
++  display: flex;
++  min-width: 0;
++  flex-direction: column;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: var(--space-5);
++  box-shadow: var(--shadow-sm);
++}
++
++.saved-search-card__header {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.saved-search-card h2 {
++  margin-top: var(--space-4);
++  font-family: var(--font-display);
++  font-size: var(--text-h3);
++  font-weight: 580;
++  letter-spacing: var(--tracking-tight);
++  line-height: var(--leading-heading);
++}
++
++.saved-search-card__query {
++  display: flex;
++  align-items: center;
++  gap: var(--space-2);
++  width: fit-content;
++  max-width: 100%;
++  margin-top: var(--space-3);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-pill);
++  background: var(--color-paper-deep);
++  padding: var(--space-2) var(--space-3);
++  font-size: var(--text-sm);
++}
++
++.saved-search-card__query > span {
++  color: var(--color-ink-faint);
++  font-size: var(--text-caption);
++  font-weight: 650;
++  text-transform: uppercase;
++  letter-spacing: var(--tracking-label);
++}
++
++.saved-search-card__query strong {
++  min-width: 0;
++  overflow-wrap: anywhere;
++}
++
++.saved-search-card__filters {
++  display: flex;
++  flex-wrap: wrap;
++  gap: var(--space-2);
++  margin-top: var(--space-4);
++}
++
++.saved-search-card__footer {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-end;
++  justify-content: space-between;
++  gap: var(--space-3);
++  margin-top: auto;
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.saved-search-card__alert {
++  flex: 1 1 var(--space-9);
++  min-width: 0;
++}
++
++.saved-search-card__footer .saved-search-card__alert {
++  margin-top: 0;
++}
++
++.saved-search-card__footer .ui-button {
++  flex: 0 0 auto;
++}
++
+@@ -5738,0 +5873,13 @@ legend {
++  .saved-header__actions {
++    width: 100%;
++    justify-content: flex-start;
++  }
++
++  .saved-search-note {
++    padding: var(--space-4);
++  }
++
++  .saved-search-card {
++    padding: var(--space-4);
++  }
++
+@@ -6002,0 +6150,6 @@ legend {
++@media (max-width: 680px) {
++  .saved-search-grid {
++    grid-template-columns: 1fr;
++  }
++}
++
+diff --git a/app/saved-searches/page.tsx b/app/saved-searches/page.tsx
+new file mode 100644
+index 0000000..4f97e33
+--- /dev/null
++++ b/app/saved-searches/page.tsx
+@@ -0,0 +1,11 @@
++import type { Metadata } from "next";
++import { SavedSearchesPage } from "@/components/saved-searches/saved-searches-page";
++
++export const metadata: Metadata = {
++  title: "Saved searches",
++  description: "Manage browser-local saved searches in the Sift prototype.",
++};
++
++export default function SavedSearchesRoute() {
++  return <SavedSearchesPage />;
++}
+diff --git a/components/saved-searches/saved-searches-page.tsx b/components/saved-searches/saved-searches-page.tsx
+new file mode 100644
+index 0000000..4aeb565
+--- /dev/null
++++ b/components/saved-searches/saved-searches-page.tsx
+@@ -0,0 +1,107 @@
++"use client";
++
++import Link from "next/link";
++import { useState } from "react";
++import { ArrowRight, Bell, Bookmark, HardDrive, Heart, Search } from "lucide-react";
++import { savedSearches } from "@/lib/data";
++import { Badge } from "@/components/ui/badge";
++import { buttonClass } from "@/components/ui/button";
++
++export function SavedSearchesPage() {
++  const [alerts, setAlerts] = useState<Record<string, boolean>>(() =>
++    Object.fromEntries(savedSearches.map((search) => [search.id, search.alertEnabled])),
++  );
++  const [statusMessage, setStatusMessage] = useState("");
++
++  const toggleAlert = (id: string, title: string) => {
++    const nextEnabled = !alerts[id];
++    setAlerts((current) => ({ ...current, [id]: nextEnabled }));
++    setStatusMessage(
++      `${nextEnabled ? "Enabled" : "Disabled"} the demo alert for ${title}. No notification will be sent.`,
++    );
++  };
++
++  return (
++    <div className="saved-page">
++      <div className="container">
++        <header className="saved-header">
++          <div>
++            <span className="eyebrow"><Bookmark size={14} aria-hidden="true" /> Search collection</span>
++            <h1>Saved searches</h1>
++            <p>Return to the searches you care about and choose which ones you want to keep an eye on.</p>
++          </div>
++          <div className="saved-header__actions">
++            <Link href="/saved" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Heart size={16} aria-hidden="true" /> Saved finds
++            </Link>
++          </div>
++        </header>
++
++        <aside className="saved-search-note" aria-labelledby="saved-search-note-title">
++          <span className="saved-search-note__icon" aria-hidden="true"><HardDrive size={21} /></span>
++          <div>
++            <h2 id="saved-search-note-title">Browser-local demo data</h2>
++            <p>These saved searches are seeded for this browser session. Sift does not save them to a server, and alert toggles do not send notifications.</p>
++          </div>
++        </aside>
++
++        <div className="saved-search-grid" data-testid="saved-search-grid" role="list" aria-label="Saved searches">
++          {savedSearches.map((savedSearch, index) => {
++            const alertEnabled = alerts[savedSearch.id] ?? false;
++
++            return (
++              <article
++                className="saved-search-card"
++                data-testid="saved-search-item"
++                data-saved-search-id={savedSearch.id}
++                role="listitem"
++                key={savedSearch.id}
++              >
++                <div className="saved-search-card__header">
++                  <span className="eyebrow"><Bookmark size={14} aria-hidden="true" /> Saved search {index + 1}</span>
++                  <Badge tone={alertEnabled ? "accent" : "neutral"}>
++                    <Bell size={13} aria-hidden="true" /> {alertEnabled ? "Alerts on" : "Alerts off"}
++                  </Badge>
++                </div>
++
++                <h2>{savedSearch.title}</h2>
++                <p className="saved-search-card__query">
++                  <Search size={15} aria-hidden="true" />
++                  <span>Query</span>
++                  <strong>{savedSearch.query}</strong>
++                </p>
++
++                <div className="saved-search-card__filters">
++                  {savedSearch.filters.map((filter) => <Badge key={filter} tone="neutral">{filter}</Badge>)}
++                </div>
++
++                <div className="saved-search-card__footer">
++                  <label className="toggle-row saved-search-card__alert">
++                    <span>
++                      <strong>Alerts</strong>
++                      <small>{alertEnabled ? "On for this demo" : "Off"}</small>
++                    </span>
++                    <input
++                      type="checkbox"
++                      checked={alertEnabled}
++                      onChange={() => toggleAlert(savedSearch.id, savedSearch.title)}
++                      aria-label={`Alerts for ${savedSearch.title}`}
++                    />
++                    <span className="toggle-row__track" aria-hidden="true"><span /></span>
++                  </label>
++                  <Link
++                    href={`/?q=${encodeURIComponent(savedSearch.query)}`}
++                    className={buttonClass({ variant: "primary", size: "sm" })}
++                  >
++                    Run search <ArrowRight size={15} aria-hidden="true" />
++                  </Link>
++                </div>
++              </article>
++            );
++          })}
++        </div>
++        <p className="sr-only" role="status">{statusMessage}</p>
++      </div>
++    </div>
++  );
++}
+diff --git a/components/saved/saved-page.tsx b/components/saved/saved-page.tsx
+index 99c3521..61e34de 100644
+--- a/components/saved/saved-page.tsx
++++ b/components/saved/saved-page.tsx
+@@ -4 +4 @@ import Link from "next/link";
+-import { ArrowRight, Heart, Search, Trash2 } from "lucide-react";
++import { ArrowRight, Bell, Heart, Search, Trash2 } from "lucide-react";
+@@ -24 +24,8 @@ export function SavedPage() {
+-          <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} /> Keep exploring</Link>
++          <div className="saved-header__actions">
++            <Link href="/saved-searches" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Bell size={16} aria-hidden="true" /> Saved searches
++            </Link>
++            <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Search size={16} aria-hidden="true" /> Keep exploring
++            </Link>
++          </div>
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..879259b 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -23,0 +24 @@
++| SavedSearchesPage | `components/saved-searches/saved-searches-page.tsx` | Browser-local saved-search management | Prototype |
+@@ -250 +251,21 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+-## 16. Adding or changing a component
++## 16. SavedSearchesPage
++
++### Anatomy
++
++Page header → browser-local disclosure → saved-search card grid → query → filter badges → alert checkbox → `Run search` link.
++
++### Behavior
++
++- The page title is the level-one heading.
++- Each card includes a visible query label and a native checkbox toggle with a query-specific accessible name.
++- Toggle state includes visible `On`/`Off` copy and an accessible status announcement.
++- `Run search` is a link to `/?q=<encoded query>` so browser navigation semantics and URL state are preserved.
++- Alert controls are a local demonstration only; the page must say that no notification or server persistence occurs.
++
++### Responsive
++
++- Two columns at 681 px and above, including the 834 px tablet viewport.
++- One column at 680 px and below, including the 390 px mobile viewport.
++- Cards use `minmax(0, 1fr)` and wrap internal actions to prevent horizontal overflow.
++
++## 17. Adding or changing a component
+@@ -261 +282 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+-## 17. Review checklist
++## 18. Review checklist
+diff --git a/docs/design-patterns.md b/docs/design-patterns.md
+index c344da1..2780a15 100644
+--- a/docs/design-patterns.md
++++ b/docs/design-patterns.md
+@@ -151,0 +152,7 @@ Chat is presented as a focused drawer with product context. Suggested messages r
++### Saved searches
++
++- Use a two-column card grid at tablet and foldable widths and one column on mobile.
++- Every card names the saved search, shows its query and filters, exposes an alert checkbox, and provides a `Run search` link.
++- A persistent note identifies the collection as browser-local demo data and states that alerts do not send notifications.
++- The alert switch keeps its text status visible so state is never communicated by color alone.
++
+@@ -174,0 +182,2 @@ Chat is presented as a focused drawer with product context. Suggested messages r
++Saved-search cards use two columns from 681–940 px and one column at 680 px and below.
++
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..0dd12a2 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -30,0 +31 @@ The MVP is intentionally local:
++/saved-searches           Browser-local saved-search management
+@@ -53,0 +55 @@ Global shell: announcement, sticky header, search, desktop navigation, mobile me
++7. Seeded saved searches are available at `/saved-searches`; running one applies its query to Explore.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..e12cbd8 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1 +1 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, SavedSearch, Seller } from "@/lib/types";
+@@ -302,0 +303,24 @@ export const products: Product[] = [
++export const savedSearches: SavedSearch[] = [
++  {
++    id: "saved-search-film-cameras",
++    title: "Film camera finds",
++    query: "film camera",
++    filters: ["Electronics", "Like new", "Any distance"],
++    alertEnabled: true,
++  },
++  {
++    id: "saved-search-reading-chairs",
++    title: "Small-space seating",
++    query: "reading chair",
++    filters: ["Furniture", "Good or better", "Within 8 km"],
++    alertEnabled: false,
++  },
++  {
++    id: "saved-search-stoneware",
++    title: "Local stoneware",
++    query: "stoneware",
++    filters: ["Home", "Any condition", "Meet-up"],
++    alertEnabled: false,
++  },
++];
++
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..79ffb5a 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -73,0 +74,8 @@ export type PublishedListingInput = {
++
++export type SavedSearch = {
++  id: string;
++  title: string;
++  query: string;
++  filters: string[];
++  alertEnabled: boolean;
++};

@@ -1,0 +1,21 @@
+{
+  "id": "PV-T03-R1",
+  "taskId": "T03",
+  "postIteration": true,
+  "checks": {
+    "savedLink": true,
+    "routeHeading": true,
+    "itemCount": 4,
+    "itemControls": true
+  },
+  "responsive": {
+    "twoColumns834": true,
+    "noOverflow834": true,
+    "oneColumn390": true,
+    "noOverflow390": true
+  },
+  "axeViolations": [],
+  "functionalScore": 100,
+  "responsiveScore": 100,
+  "skillLoaded": true
+}

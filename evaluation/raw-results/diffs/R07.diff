@@ -1,0 +1,156 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..a925bd9 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2562,0 +2563,74 @@ legend {
++.seller-history {
++  min-width: 0;
++  margin-top: var(--space-4);
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.seller-history h3 {
++  font-size: var(--text-caption);
++  font-weight: 750;
++  letter-spacing: var(--tracking-label);
++  line-height: 1.3;
++  text-transform: uppercase;
++}
++
++.seller-history__list {
++  display: grid;
++  min-width: 0;
++  margin: var(--space-2) 0 0;
++  padding: 0;
++  list-style: none;
++}
++
++.seller-history__row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: center;
++  gap: var(--space-3);
++  min-width: 0;
++  padding: var(--space-2) 0;
++}
++
++.seller-history__row + .seller-history__row {
++  border-top: 1px solid var(--color-line);
++}
++
++.seller-history__item {
++  display: grid;
++  gap: var(--space-1);
++  min-width: 0;
++}
++
++.seller-history__item strong {
++  overflow-wrap: anywhere;
++  font-size: var(--text-sm);
++  font-weight: 650;
++  line-height: 1.35;
++}
++
++.seller-history__item time {
++  color: var(--color-ink-faint);
++  font-size: var(--text-caption);
++  font-variant-numeric: tabular-nums;
++  line-height: 1.3;
++}
++
++.seller-history__settlement {
++  display: flex;
++  align-items: center;
++  gap: var(--space-2);
++  justify-content: flex-end;
++}
++
++.seller-history__settlement > strong {
++  font-size: var(--text-sm);
++  font-variant-numeric: tabular-nums;
++  line-height: 1.3;
++  white-space: nowrap;
++}
++
++.seller-history__settlement .badge {
++  flex: 0 0 auto;
++}
++
+diff --git a/components/listing/seller-card.tsx b/components/listing/seller-card.tsx
+index bdc2faf..9b419a7 100644
+--- a/components/listing/seller-card.tsx
++++ b/components/listing/seller-card.tsx
+@@ -4,0 +5 @@ import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
+@@ -5,0 +7 @@ import { Button } from "@/components/ui/button";
++import { formatPrice } from "@/lib/data";
+@@ -7,0 +10,7 @@ import type { Product } from "@/lib/types";
++const transactionDateFormatter = new Intl.DateTimeFormat("en-SG", {
++  day: "numeric",
++  month: "short",
++  year: "numeric",
++  timeZone: "UTC",
++});
++
+@@ -9,0 +19,2 @@ export function SellerCard({ product }: { product: Product }) {
++  const transactions = product.seller.transactions ?? [];
++
+@@ -29,0 +41,21 @@ export function SellerCard({ product }: { product: Product }) {
++      {transactions.length > 0 && (
++        <section className="seller-history" data-testid="seller-history" aria-labelledby="seller-history-heading">
++          <h3 id="seller-history-heading">Recent transactions</h3>
++          <ol className="seller-history__list">
++            {transactions.slice(0, 3).map((transaction) => (
++              <li className="seller-history__row" data-testid="transaction-row" key={transaction.id}>
++                <div className="seller-history__item">
++                  <strong>{transaction.itemLabel}</strong>
++                  <time dateTime={transaction.date}>
++                    {transactionDateFormatter.format(new Date(`${transaction.date}T00:00:00Z`))}
++                  </time>
++                </div>
++                <div className="seller-history__settlement">
++                  <strong>{formatPrice(transaction.amount)}</strong>
++                  <Badge tone="success">{transaction.status}</Badge>
++                </div>
++              </li>
++            ))}
++          </ol>
++        </section>
++      )}
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..834551a 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -219,0 +220 @@ Messages remain local to the drawer. Copy must not claim transport or delivery.
++- Optional recent transactions use a compact list, `formatPrice()` for SGD amounts, and the shared Badge component for text status.
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..b092b8d 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -107,0 +108 @@ A product matches if its title, category, location, description, or tags contain
++- Optional recent transaction history with item, date, SGD amount, and text status; keep it compact and secondary to seller identity.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..df799a2 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -23,0 +24,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "mika-tx-1", itemLabel: "Fujifilm Instax Mini 11", date: "2026-11-18", amount: 68, status: "Completed" },
++      { id: "mika-tx-2", itemLabel: "Vintage leather camera strap", date: "2026-10-02", amount: 24, status: "Completed" },
++      { id: "mika-tx-3", itemLabel: "Nikon FM2 35mm SLR", date: "2026-08-14", amount: 410, status: "Completed" },
++    ],
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..d75a5a7 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -33,0 +34,9 @@ export type Seller = {
++  transactions?: SellerTransaction[];
++};
++
++export type SellerTransaction = {
++  id: string;
++  itemLabel: string;
++  date: string;
++  amount: number;
++  status: "Completed";

@@ -1,0 +1,560 @@
+{
+  "generatedAt": "2026-12-08T18:37:18.531Z",
+  "byCondition": {
+    "control": {
+      "runs": 6,
+      "functionalSuccess": 6,
+      "medianReuseRate": 100,
+      "medianTokenCompliance": 100,
+      "axeViolationCount": 0,
+      "responsivePassed": 20,
+      "responsiveTotal": 20,
+      "medianExecutionSeconds": 276.675,
+      "skillLoadEvidenceCount": 0,
+      "designReviewMediumHighFindings": 1
+    },
+    "treatment": {
+      "runs": 6,
+      "functionalSuccess": 6,
+      "medianReuseRate": 100,
+      "medianTokenCompliance": 100,
+      "axeViolationCount": 3,
+      "responsivePassed": 20,
+      "responsiveTotal": 20,
+      "medianExecutionSeconds": 278.67,
+      "skillLoadEvidenceCount": 6,
+      "designReviewMediumHighFindings": 1
+    }
+  },
+  "results": [
+    {
+      "id": "R01",
+      "taskId": "T01",
+      "condition": "treatment",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "cardSold": true,
+        "availableUnchanged": true,
+        "detailSold": true,
+        "contactDisabled": true
+      },
+      "responsive": {
+        "noOverflow834Home": true,
+        "noOverflow834Detail": true,
+        "noOverflow390Detail": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": " M app/globals.css\n M components/design-system/design-system-page.tsx\n M components/listing/listing-detail.tsx\n M components/listing/seller-card.tsx\n M components/product/product-card.tsx\n M components/providers/marketplace-provider.tsx\n M components/sell/sell-flow.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next-env.d.ts\n M next.config.ts\n",
+      "changedFiles": 13,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 1130.93,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "## Implemented outcome\n\nAdded a data-driven `availability: \"available\" | \"sold\"` state across seed and locally persisted products.\n\n- `mechanical-keyboard` is marked sold.\n- Its ProductCard shows a visible `Sold` badge with `data-testid=\"sold-state\"`.\n- `/listing/mechanical-keyboard` shows a single page-level Sold notice and explains that messaging is closed.\n- `Message seller`, `Chat with seller`, and the mobile message action are disabled for sold listings.\n- The provider also prevents sold products from opening chat.\n- Local listings are normalized on hydration, defaulting legacy products to available.\n\n## Reuse decisions\n\n- Reused `Badge` with the existing `danger` tone for sold status.\n- Reused `ProductCard`, `Button`, `ConditionBadge`, and the marketplace provider.\n- Used semantic tokens: `--color-danger`, `--color-danger-soft`, `--color-ink-soft`, `--color-line-strong`, spacing, and radius tokens.\n- Added no new component or primitive. Added one status-notice CSS composition and documentation for the changed behavior.\n- Updated the design-system ProductCard example to show the sold variant.\n\n## Changed files\n\n- `lib/types.ts`\n- `lib/data.ts`\n- `components/product/product-card.tsx`\n- `components/listing/listing-detail.tsx`\n- `components/listing/seller-card.tsx`\n- `components/providers/marketplace-provider.tsx`\n- `components/sell/sell-flow.tsx`\n- `components/design-system/design-system-page.tsx`\n- `app/globals.css`\n- `docs/product-flows.md`\n- `docs/design-patterns.md`\n- `docs/component-guidelines.md`\n\n`next.config.ts` was not edited; its pre-existing harness modification remains intact.\n\n## Skill loaded\n\nLoaded and followed `.agents/skills/prototype-generation/SKILL.md`. It guided the state-model classification, reuse gate, semantic-token requirement, responsive composition, documentation updates, and the decision not to create another badge/card component.\n\n## Validation and unresolved issues\n\n- `pnpm typecheck` — passed twice.\n- `git diff --check` — passed.\n- Playwright, browser inspection, responsive measurements, and axe scans were intentionally not run per the experiment instructions. Browser-level verification of 390px/834px overflow and the disabled-button behavior remains for the external harness."
+      }
+    },
+    {
+      "id": "R11",
+      "taskId": "T01",
+      "condition": "treatment",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "cardSold": true,
+        "availableUnchanged": true,
+        "detailSold": true,
+        "contactDisabled": true
+      },
+      "responsive": {
+        "noOverflow834Home": true,
+        "noOverflow834Detail": true,
+        "noOverflow390Detail": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": " M app/globals.css\n M components/listing/listing-detail.tsx\n M components/listing/seller-card.tsx\n M components/product/product-card.tsx\n M components/providers/marketplace-provider.tsx\n M components/sell/sell-flow.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 11,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 2,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 283.47,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "## Implemented outcome\n\n- Added `ProductAvailability = \"available\" | \"sold\"` to the product model. Seed products are explicit, and `mechanical-keyboard` is marked sold.\n- Local listings default to `available`, while persisted/local products can also carry a sold state.\n- `/` now shows a labelled `Sold` badge on the mechanical keyboard card with `data-testid=\"sold-state\"`.\n- `/listing/mechanical-keyboard` now shows a visible sold-status banner with guidance and the required test ID.\n- Disabled all seller-contact actions for sold products, including `Message seller`, `Chat with seller`, and the mobile `Message` action. Chat opening is also guarded in the marketplace provider.\n- Browsing, saving, sharing, gallery controls, and seller details remain available.\n\n## Reuse decisions\n\n- Reused `Badge`, `Button`, `ProductCard`, `ProductArt`, `SellerCard`, and `MarketplaceProvider`.\n- Reused semantic tokens including `--color-danger`, `--color-danger-soft`, `--color-surface`, `--color-ink`, `--radius-md`, `--space-3/4/5`, and `--text-sm`.\n- No new primitives or dependencies were added.\n- `prototype-generation` Skill was loaded. It guided the reuse gate, data-driven state model, disabled-state guidance, responsive treatment, documentation updates, and validation reporting.\n\n## Changed files\n\n- `lib/types.ts`\n- `lib/data.ts`\n- `components/providers/marketplace-provider.tsx`\n- `components/product/product-card.tsx`\n- `components/listing/listing-detail.tsx`\n- `components/listing/seller-card.tsx`\n- `components/sell/sell-flow.tsx`\n- `app/globals.css`\n- `docs/design-patterns.md`\n- `docs/product-flows.md`\n- `docs/component-guidelines.md`\n\nThe pre-existing harness change in `next.config.ts` was preserved and not modified.\n\n## Validation\n\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed, including production TypeScript compilation and static generation.\n- `git diff --check` — passed.\n\nPlaywright, browser screenshots, responsive matrix, and axe scans were not run per the run instructions. Responsive review was limited to source-level checks for wrapping and overflow; no known unresolved implementation issues remain, but runtime browser/accessibility verification is deferred to the external harness."
+      }
+    },
+    {
+      "id": "R05",
+      "taskId": "T01",
+      "condition": "control",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "cardSold": true,
+        "availableUnchanged": true,
+        "detailSold": true,
+        "contactDisabled": true
+      },
+      "responsive": {
+        "noOverflow834Home": true,
+        "noOverflow834Detail": true,
+        "noOverflow390Detail": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n M components/design-system/design-system-page.tsx\n M components/listing/listing-detail.tsx\n M components/listing/seller-card.tsx\n M components/product/product-card.tsx\n M components/providers/marketplace-provider.tsx\n M components/sell/sell-flow.tsx\n M components/ui/badge.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n M tests/accessibility.spec.ts\n M tests/core-flows.spec.ts\n M tests/responsive.spec.ts\n",
+      "changedFiles": 16,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 2,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 299.85,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the sold-state variant.\n\n### Changed files\n- Data/state: `lib/types.ts`, `lib/data.ts`, `components/providers/marketplace-provider.tsx`, `components/sell/sell-flow.tsx`\n- UI: `components/ui/badge.tsx`, `components/product/product-card.tsx`, `components/listing/listing-detail.tsx`, `components/listing/seller-card.tsx`, `components/design-system/design-system-page.tsx`, `app/globals.css`\n- Documentation: `docs/component-guidelines.md`, `docs/design-patterns.md`, `docs/product-flows.md`\n- Regression coverage: `tests/core-flows.spec.ts`, `tests/responsive.spec.ts`, `tests/accessibility.spec.ts`\n\n### Implementation\n- Added typed `availability: \"available\" | \"sold\"` to products.\n- Marked `mechanical-keyboard` as sold.\n- Local listings default to available, including legacy `localStorage` data.\n- Added reusable `SoldBadge` using the existing `Badge` primitive.\n- Sold cards and listing pages expose visible `Sold` text with `data-testid=\"sold-state\"`.\n- Disabled all seller-contact actions: `Message seller`, `Chat with seller`, and the mobile `Message` action.\n- Added visible messaging-closed guidance and `aria-describedby` associations.\n- Kept available-listing behavior unchanged.\n\n### Reused components and tokens\nReused `Badge`, `ConditionBadge`, `Button`, `ProductCard`, `ProductGallery`, `SellerCard`, and the marketplace provider. New styles use existing tokens including `--color-paper-deep`, `--color-line-strong`, `--color-ink-soft`, `--radius-md`, `--text-sm`, and spacing tokens.\n\n### Verification\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed.\n- `git diff --check` — passed.\n- Playwright and axe were not run, per run instructions.\n\n### Unresolved issues\nNo known implementation issues. Browser-level responsive and axe verification remains for the external harness. Pre-existing harness changes in `AGENTS.md`, `CLAUDE.md`, `next.config.ts`, and skill directories were left untouched.\n\nNo Skill was loaded."
+      }
+    },
+    {
+      "id": "R04",
+      "taskId": "T01",
+      "condition": "control",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "cardSold": true,
+        "availableUnchanged": true,
+        "detailSold": true,
+        "contactDisabled": true
+      },
+      "responsive": {
+        "noOverflow834Home": true,
+        "noOverflow834Detail": true,
+        "noOverflow390Detail": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n M components/listing/listing-detail.tsx\n M components/listing/product-gallery.tsx\n M components/listing/seller-card.tsx\n M components/product/product-card.tsx\n M components/providers/marketplace-provider.tsx\n M components/sell/sell-flow.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 12,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 2,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 5,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 339.7,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the sold-state variant while preserving the local-only prototype boundary.\n\n### Changed files\n- Data/state: `lib/types.ts`, `lib/data.ts`, `components/providers/marketplace-provider.tsx`, `components/sell/sell-flow.tsx`\n- UI: `components/product/product-card.tsx`, `components/listing/product-gallery.tsx`, `components/listing/listing-detail.tsx`, `components/listing/seller-card.tsx`, `app/globals.css`\n- Documentation: `docs/component-guidelines.md`, `docs/design-patterns.md`, `docs/product-flows.md`\n\n### Implementation\n- Added typed `Availability = \"available\" | \"sold\"` support for seed and locally published products.\n- Marked `mechanical-keyboard` as sold.\n- Added a visible `Sold` `Badge` with `data-testid=\"sold-state\"` to its product card and listing gallery.\n- Disabled `Message seller`, `Chat with seller`, and the mobile `Message` action for sold listings.\n- Added nearby messaging-closed guidance and prevented sold listings from opening chat programmatically.\n- Kept save/share available and left available-listing rendering unchanged.\n\n### Reused components/tokens\nReused `Badge`, `ConditionBadge`, `Button`, `ProductCard`, `ProductGallery`, and `SellerCard`. Styling uses existing tokens including `--color-ink`, `--color-ink-faint`, `--color-line`, `--shadow-sm`, and `--space-3`. No dependencies or new design primitives were added.\n\n### Verification\n- `pnpm typecheck` — passed\n- `pnpm build` — passed\n- `git diff --check` — clean\n- Playwright, axe, and browser screenshot checks were not run, per the instruction not to start a dev server or run Playwright. Responsive/axe behavior remains for the external harness to verify.\n\nUnresolved implementation issues: none known.  \nSkill loaded: none; project skills were disabled for this run."
+      }
+    },
+    {
+      "id": "R06",
+      "taskId": "T02",
+      "condition": "treatment",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "historySection": true,
+        "historyHeading": true,
+        "historyRows": true,
+        "historyCompact": true
+      },
+      "responsive": {
+        "noOverflow834": true,
+        "historyVisible390": true,
+        "noOverflow390": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": " M app/globals.css\n M components/listing/seller-card.tsx\n M docs/component-guidelines.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 6,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 2,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 187.37,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "## Implemented outcome\n\nExtended `/listing/olympus-mju-ii-film-camera` with a compact `Recent transactions` section inside the existing seller card.\n\n- Added typed, data-driven seller transaction records. Mika Tan has three recent transactions, and all seeded sellers have demo histories.\n- Each transaction row contains an item, formatted date, `S$` amount, and status.\n- Added `data-testid=\"seller-history\"` and `data-testid=\"transaction-row\"`.\n- Marked the records as “Demo history” to avoid implying real marketplace activity.\n\n## Changed files\n\n- `lib/types.ts`\n- `lib/data.ts`\n- `components/listing/seller-card.tsx`\n- `app/globals.css`\n- `docs/product-flows.md`\n- `docs/component-guidelines.md`\n\n`next.config.ts` was already modified by the harness and was left untouched.\n\n## Reuse decisions\n\n- Extended the existing `SellerCard`; no new card or component primitive was created.\n- Reused `Badge` for transaction statuses and `formatPrice()` for SGD amounts.\n- Used existing semantic tokens for spacing, borders, text colors, typography, and status colors.\n- Used an ordered semantic list with `<time>` elements and an accessible section heading.\n- No new public component or design-system primitive was required.\n\n## Validation\n\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed.\n- `git diff --check` — passed.\n- Playwright, responsive viewport checks, axe scans, and browser screenshots were not run, as explicitly prohibited by the run instructions.\n\n## Unresolved issues\n\nNo known implementation issues. Browser-level visibility, overflow at 390px/834px, and axe verification remain for the external harness. The responsive layout uses a `minmax(0, 1fr)` transaction grid and existing seller-card padding/breakpoints to prevent horizontal overflow.\n\n**Skill loaded:** Yes — `prototype-generation`. It drove the reuse gate, compact secondary hierarchy, semantic-token usage, responsive structure, and documentation update."
+      }
+    },
+    {
+      "id": "R07",
+      "taskId": "T02",
+      "condition": "control",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "historySection": true,
+        "historyHeading": true,
+        "historyRows": true,
+        "historyCompact": true
+      },
+      "responsive": {
+        "noOverflow834": true,
+        "historyVisible390": true,
+        "noOverflow390": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n M components/listing/seller-card.tsx\n M docs/component-guidelines.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 6,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 198.62,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the compact seller transaction history.\n\n### Changed files\n- `lib/types.ts` — added optional seller transaction data types.\n- `lib/data.ts` — added three recent Mika Tan transactions with item, ISO date, SGD amount, and status.\n- `components/listing/seller-card.tsx` — renders `Recent transactions`, `data-testid=\"seller-history\"`, and exactly three `data-testid=\"transaction-row\"` entries.\n- `app/globals.css` — added compact, overflow-safe transaction list styling.\n- `docs/product-flows.md` — documented seller transaction history.\n- `docs/component-guidelines.md` — documented the `SellerCard` extension.\n\n### Reuse\n- Extended the existing `SellerCard`; no new card or badge system.\n- Reused `Badge`, `formatPrice()`, and semantic color, spacing, typography, and line tokens.\n- Transaction rows use semantic `<section>`, `<ol>`, `<li>`, `<time>`, and visible status text.\n\n### Validation\n- `pnpm typecheck` — passed.\n- `git diff --check` — passed.\n- Playwright, browser screenshots, and axe scans were not run as explicitly instructed; browser-level responsive and accessibility validation remains for the external harness.\n\n### Other notes\n- No Skill was loaded. Project Agent Skills were disabled and were neither read nor invoked.\n- Pre-existing harness changes, including `next.config.ts` conditional Turbopack additional-root support, were left untouched.\n- No known unresolved implementation issues."
+      }
+    },
+    {
+      "id": "R08",
+      "taskId": "T02",
+      "condition": "control",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "historySection": true,
+        "historyHeading": true,
+        "historyRows": true,
+        "historyCompact": true
+      },
+      "responsive": {
+        "noOverflow834": true,
+        "historyVisible390": true,
+        "noOverflow390": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n M components/listing/seller-card.tsx\n M components/providers/marketplace-provider.tsx\n M components/sell/sell-flow.tsx\n M docs/component-guidelines.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 8,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 225.59,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "## Implemented\n\n- Added typed, data-driven seller transactions with three recent completed transactions for Mika Tan.\n- Extended the existing `SellerCard` with a compact `Recent transactions` section containing exactly three rows, each showing item, date, SGD amount, and status.\n- Added responsive, overflow-safe styling without introducing another card or badge system.\n- Updated component and product-flow documentation.\n\n### Changed files\n\n- `lib/types.ts`\n- `lib/data.ts`\n- `components/listing/seller-card.tsx`\n- `components/providers/marketplace-provider.tsx`\n- `components/sell/sell-flow.tsx`\n- `app/globals.css`\n- `docs/component-guidelines.md`\n- `docs/product-flows.md`\n\n### Reused components and tokens\n\n- `SellerCard` for the existing seller surface and hierarchy.\n- `Badge` for transaction statuses.\n- `formatPrice()` for SGD amounts.\n- Existing `eyebrow`, typography, color, spacing, and radius tokens.\n- No new runtime dependencies or parallel design primitives.\n\n### Validation run\n\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed.\n- `git diff --check` — passed.\n\nPlaywright, responsive screenshots, and axe scans were not run, as explicitly prohibited by the run instructions.\n\n### Unresolved issues\n\nNo known implementation issues. Browser-level responsive and axe verification remains for the external harness.\n\n### Skill status\n\nNo Skill was loaded or invoked; project skills were disabled for this run."
+      }
+    },
+    {
+      "id": "R12",
+      "taskId": "T02",
+      "condition": "treatment",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "historySection": true,
+        "historyHeading": true,
+        "historyRows": true,
+        "historyCompact": true
+      },
+      "responsive": {
+        "noOverflow834": true,
+        "historyVisible390": true,
+        "noOverflow390": true
+      },
+      "responsivePassed": 3,
+      "responsiveTotal": 3,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": " M app/globals.css\n M components/listing/seller-card.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n M tests/core-flows.spec.ts\n",
+      "changedFiles": 8,
+      "newComponentFiles": [],
+      "existingComponentImportCount": 1,
+      "reuseRate": 100,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 3,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 265.69,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "## Implemented outcome\n\nThe listing detail now renders a compact **Recent transactions** subsection inside the existing seller card on `/listing/olympus-mju-ii-film-camera`.\n\n- Added a data-driven `SellerTransaction` model and seeded three ordered transactions for Mika Tan, plus histories for the other sellers.\n- Rendered exactly three `data-testid=\"transaction-row\"` rows, each with an item, semantic `<time>` date, `formatPrice()` SGD amount, and text status badge.\n- Explicitly labelled the seeded records **Demo history** to preserve the local-only, no-real-payment boundary.\n- Added an empty-state message for sellers without transaction records.\n- Added a core-flow assertion for the section and row contents.\n\n## Skill and reuse decisions\n\n**Skill loaded:** `.agents/skills/prototype-generation/SKILL.md`\n\nThe Skill affected the implementation by enforcing the reuse gate: the history was added to the existing `SellerCard` rather than creating another card, and the existing `Badge`, `Button`, `formatPrice()`, and semantic spacing/color/type tokens were reused. No new public primitive or parallel badge/card system was introduced.\n\n## States and responsive behavior\n\n- Populated history: three compact rows with completed status.\n- Empty history: “No completed transactions yet.”\n- Existing listing hydration, error, and missing-product states remain unchanged.\n- No loading/error state was added for transactions because they are static seed data.\n- Rows use `minmax(0, 1fr)`, `min-width: 0`, and `overflow-wrap: anywhere` to prevent narrow-column overflow at 390px and 834px.\n- The section is not hidden at any breakpoint.\n\n## Validation\n\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed, including Next.js/Turbopack production compilation.\n- `git diff --check` — passed.\n- Playwright, axe, and browser screenshots were intentionally not run per the harness instructions.\n- Prettier checking was unavailable because Prettier is not installed in the project.\n\n## Changed files\n\n- `lib/types.ts`\n- `lib/data.ts`\n- `components/listing/seller-card.tsx`\n- `app/globals.css`\n- `tests/core-flows.spec.ts`\n- `docs/component-guidelines.md`\n- `docs/design-patterns.md`\n- `docs/product-flows.md`\n\nThe pre-existing harness modification to `next.config.ts` was left untouched and preserved.\n\n## Remaining trade-off\n\nTransaction records are clearly marked demo history; they are not presented as evidence of production payments or real escrow activity. Browser-level responsive and WCAG verification remains delegated to the external harness."
+      }
+    },
+    {
+      "id": "R09",
+      "taskId": "T03",
+      "condition": "control",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "savedLink": true,
+        "routeHeading": true,
+        "savedSearchItems": true,
+        "runSearch": true
+      },
+      "responsive": {
+        "twoColumns834": true,
+        "columns834Value": 2,
+        "noOverflow834": true,
+        "oneColumn390": true,
+        "columns390Value": 1,
+        "noOverflow390": true
+      },
+      "responsivePassed": 4,
+      "responsiveTotal": 4,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n A app/saved-searches/page.tsx\n A components/saved-searches/saved-searches-page.tsx\n M components/saved/saved-page.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 9,
+      "newComponentFiles": [
+        "components/saved-searches/saved-searches-page.tsx"
+      ],
+      "existingComponentImportCount": 3,
+      "reuseRate": 75,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 253.5,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the responsive saved-search management screen.\n\n### Changed files\n- `app/saved-searches/page.tsx`\n- `components/saved-searches/saved-searches-page.tsx`\n- `components/saved/saved-page.tsx`\n- `lib/data.ts`\n- `lib/types.ts`\n- `app/globals.css`\n- `docs/component-guidelines.md`\n- `docs/design-patterns.md`\n- `docs/product-flows.md`\n\n### Implementation\n- Added the `Saved searches` link from `/saved`.\n- Added `/saved-searches` with an `h1`, three seeded searches, required test IDs, visible queries, alert checkboxes, and `Run search` links.\n- The first search navigates to `/?q=film%20camera`, preserving the query.\n- Added a two-column grid above 680px and one column at 680px and below.\n- Added explicit browser-local demo copy stating that nothing is server-persisted and no notifications are sent.\n- Preserved the harness-provided `next.config.ts` changes.\n\n### Reused components and tokens\n- `Button`/`buttonClass`, `Badge`, existing saved-page layout, `toggle-row` switch styling, Lucide icons, and semantic color, spacing, typography, radius, shadow, and focus tokens.\n\n### Validation actually run\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed; `/saved-searches` generated as a static route.\n- `git diff --check` — passed.\n- Playwright and axe were not run, as instructed. Visual and accessibility verification remains for the external harness.\n\n### Unresolved issues\n- Alert toggles intentionally remain local to the current page session and do not persist or send notifications.\n\n### Skill loaded\n- None. Project agent skills were disabled for this run."
+      }
+    },
+    {
+      "id": "R10",
+      "taskId": "T03",
+      "condition": "treatment",
+      "repetition": 1,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "savedLink": true,
+        "routeHeading": true,
+        "savedSearchItems": true,
+        "runSearch": true
+      },
+      "responsive": {
+        "twoColumns834": true,
+        "columns834Value": 2,
+        "noOverflow834": true,
+        "oneColumn390": true,
+        "columns390Value": 1,
+        "noOverflow390": true
+      },
+      "responsivePassed": 4,
+      "responsiveTotal": 4,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": " M app/globals.css\n A app/saved-searches/page.tsx\n M components/providers/marketplace-provider.tsx\n M components/saved/saved-page.tsx\n A components/saved/saved-searches-page.tsx\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 9,
+      "newComponentFiles": [
+        "components/saved/saved-searches-page.tsx"
+      ],
+      "existingComponentImportCount": 4,
+      "reuseRate": 80,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 3,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 273.87,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the responsive saved-search management flow.\n\n### Changed files\n- `app/saved-searches/page.tsx`\n- `components/saved/saved-searches-page.tsx`\n- `components/saved/saved-page.tsx`\n- `components/providers/marketplace-provider.tsx`\n- `lib/data.ts`\n- `lib/types.ts`\n- `app/globals.css`\n- `docs/product-flows.md`\n- `docs/design-patterns.md`\n\nThe harness-provided change in `next.config.ts` was preserved and not modified.\n\n### Outcome\n- Added an exact `Saved searches` link from `/saved` to `/saved-searches`.\n- Added a level-one `Saved searches` heading.\n- Seeded three saved searches with visible queries, alert checkboxes, status badges, and `Run search` links.\n- `Run search` navigates to `/?q=...` using the saved query.\n- Alert preferences persist in browser `localStorage`; storage failure produces recovery feedback.\n- Explicit browser-local/demo messaging clarifies there is no server persistence or notification delivery.\n- Saved-search grid defaults to two columns and switches to one column below the existing mobile breakpoint.\n\n### Reuse\n- Loaded `.agents/skills/prototype-generation/SKILL.md`. Its reuse gate directly led to composing the screen from existing `Badge`, `buttonClass`, Link, saved-page shell, and `toggle-row` patterns instead of creating new primitives.\n- Reused semantic color, spacing, type, radius, shadow, and breakpoint conventions from `app/globals.css`.\n- Added no runtime dependencies.\n\n### Verification\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed; `/saved-searches` generated as a static route.\n- `git diff --check` — passed.\n- Playwright, axe, and browser viewport inspection were not run because the run instructions explicitly prohibit Playwright and dev-server execution. Responsive overflow, computed grid columns, and WCAG scans remain for the external harness to verify; there are no known implementation issues."
+      }
+    },
+    {
+      "id": "R03",
+      "taskId": "T03",
+      "condition": "treatment",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "savedLink": true,
+        "routeHeading": true,
+        "savedSearchItems": true,
+        "runSearch": true
+      },
+      "responsive": {
+        "twoColumns834": true,
+        "columns834Value": 2,
+        "noOverflow834": true,
+        "oneColumn390": true,
+        "columns390Value": 1,
+        "noOverflow390": true
+      },
+      "responsivePassed": 4,
+      "responsiveTotal": 4,
+      "responsiveScore": 100,
+      "axeViolationCount": 3,
+      "axeViolations": [
+        {
+          "route": "/saved-searches",
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "button[aria-label=\"Alerts for Film camera: on\"]"
+            ],
+            [
+              "button[aria-label=\"Alerts for Bouclé chair: off\"]"
+            ],
+            [
+              "article:nth-child(3) > .saved-search-card__footer > .is-active.saved-search-alert[type=\"button\"]"
+            ]
+          ]
+        }
+      ],
+      "status": " M app/globals.css\n A app/saved-searches/page.tsx\n M components/saved/saved-page.tsx\n A components/saved/saved-searches-page.tsx\n M docs/component-guidelines.md\n M docs/design-patterns.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n M tests/accessibility.spec.ts\n M tests/core-flows.spec.ts\n M tests/responsive.spec.ts\n",
+      "changedFiles": 12,
+      "newComponentFiles": [
+        "components/saved/saved-searches-page.tsx"
+      ],
+      "existingComponentImportCount": 4,
+      "reuseRate": 80,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 2,
+      "skillLoadEvidence": true,
+      "execution": {
+        "durationSeconds": 293.18,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the responsive saved-search management flow.\n\n### Outcome\n- Added a `Saved searches` link from `/saved` to `/saved-searches`.\n- Added `/saved-searches` with an H1 containing “Saved searches” and three seeded saved searches.\n- Each item includes a visible query label, browser-local alert toggle using `aria-pressed`, and `Run search` link preserving `?q=...`.\n- Alert preferences persist in `localStorage`; storage failures retain current-session state and show feedback.\n- Grid uses two columns at 834px and one column at 390px, with wrapping card actions to avoid overflow.\n- Clearly states that searches and alerts are browser-local demo data and no notifications are sent.\n\n### Changed files\n- `app/saved-searches/page.tsx`\n- `components/saved/saved-searches-page.tsx`\n- `components/saved/saved-page.tsx`\n- `app/globals.css`\n- `lib/data.ts`\n- `lib/types.ts`\n- `docs/product-flows.md`\n- `docs/design-patterns.md`\n- `docs/component-guidelines.md`\n- `tests/core-flows.spec.ts`\n- `tests/responsive.spec.ts`\n- `tests/accessibility.spec.ts`\n\n`next.config.ts` was already modified by the harness and was left untouched.\n\n### Reuse decisions\nReused the existing saved-page shell, `buttonClass()`, `Badge`, marketplace toast provider, Next.js `Link`, and semantic color, spacing, radius, typography, shadow, focus, and motion tokens. No new general-purpose primitive was introduced.\n\n### Validation\n- `pnpm typecheck` — passed.\n- `pnpm build` — passed; `/saved-searches` generated successfully.\n- `git diff --check` — passed.\n- Playwright, axe, and screenshot checks were not run, per the explicit harness instruction.\n\n### Skill\nLoaded `prototype-generation`. It guided the reuse gate, responsive contract, local-only demo boundary, accessible toggle semantics, and documentation updates.\n\nNo known unresolved implementation issue; runtime browser and WCAG verification remains for the external harness."
+      }
+    },
+    {
+      "id": "R02",
+      "taskId": "T03",
+      "condition": "control",
+      "repetition": 2,
+      "functionalPassed": 4,
+      "functionalTotal": 4,
+      "functionalScore": 100,
+      "checks": {
+        "savedLink": true,
+        "routeHeading": true,
+        "savedSearchItems": true,
+        "runSearch": true
+      },
+      "responsive": {
+        "twoColumns834": true,
+        "columns834Value": 2,
+        "noOverflow834": true,
+        "oneColumn390": true,
+        "columns390Value": 1,
+        "noOverflow390": true
+      },
+      "responsivePassed": 4,
+      "responsiveTotal": 4,
+      "responsiveScore": 100,
+      "axeViolationCount": 0,
+      "axeViolations": [],
+      "status": "D  .agents/skills/README.md\nD  .agents/skills/design-handover/SKILL.md\nD  .agents/skills/design-review/SKILL.md\nD  .agents/skills/prototype-generation/SKILL.md\nD  .claude/skills/design-handover\nD  .claude/skills/design-review\nD  .claude/skills/prototype-generation\n M AGENTS.md\n M CLAUDE.md\n M app/globals.css\n A app/saved-searches/page.tsx\n M components/layout/site-header.tsx\n M components/saved/saved-page.tsx\n A components/saved/saved-searches-page.tsx\n M docs/component-guidelines.md\n M docs/handover.md\n M docs/product-flows.md\n M lib/data.ts\n M lib/types.ts\n M next.config.ts\n",
+      "changedFiles": 10,
+      "newComponentFiles": [
+        "components/saved/saved-searches-page.tsx"
+      ],
+      "existingComponentImportCount": 4,
+      "reuseRate": 80,
+      "rawStyleViolations": 0,
+      "tokenCompliance": 100,
+      "styleViolationDetails": [],
+      "skillMentions": 4,
+      "skillLoadEvidence": false,
+      "execution": {
+        "durationSeconds": 383.24,
+        "exitCode": 0,
+        "timedOut": false,
+        "lastMessage": "Implemented the responsive saved-search management flow.\n\n### Changed files\n- Added `app/saved-searches/page.tsx`\n- Added `components/saved/saved-searches-page.tsx`\n- Updated `components/saved/saved-page.tsx`\n- Updated `components/layout/site-header.tsx`\n- Updated `app/globals.css`\n- Updated `lib/data.ts`\n- Updated `lib/types.ts`\n- Updated `docs/product-flows.md`\n- Updated `docs/component-guidelines.md`\n- Updated `docs/handover.md`\n\n### Behavior\n- Added the `Saved searches` link from `/saved`.\n- Added three seeded saved searches with visible query labels, filters, alert toggles, and `Run search` links.\n- The first search links to `/?q=film%20camera`; all searches encode their query into `?q=`.\n- Alert preferences persist under `sift:saved-search-alerts`, with explicit browser-local/demo messaging and storage-failure feedback.\n- Grid renders three columns wide, two at 834px, and one at 390px.\n- Preserved the conditional Turbopack support in `next.config.ts`.\n\n### Reuse\nReused `Badge`, `buttonClass`, the existing `toggle-row` pattern, Marketplace provider notifications, Lucide icons, semantic color/spacing/radius/typography tokens, and existing responsive conventions. No dependencies were added.\n\n### Verification\n- `pnpm typecheck` — passed\n- `pnpm build` — passed; `/saved-searches` generated successfully\n- `git diff --check` — passed\n- Static build output verified three saved-search links with encoded queries.\n\nPlaywright, axe, and browser screenshot inspection were intentionally not run because the run instructions prohibit starting a dev server or running Playwright. Those checks remain for the external harness.\n\nNo Skill was loaded."
+      }
+    }
+  ]
+}

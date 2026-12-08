@@ -1,0 +1,211 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..881b77b 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -1684,0 +1685,4 @@ legend {
++.product-card[data-availability="sold"] .product-card__badges {
++  max-width: calc(100% - var(--space-5) - var(--space-6));
++}
++
+@@ -2283,0 +2288,25 @@ legend {
++.listing-availability {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: var(--space-3);
++  margin-bottom: var(--space-5);
++  border: 1px solid var(--color-danger);
++  border-radius: var(--radius-md);
++  background: var(--color-danger-soft);
++  padding: var(--space-3) var(--space-4);
++}
++
++.listing-availability .badge {
++  flex: 0 0 auto;
++  border-color: var(--color-danger);
++  background: var(--color-surface);
++}
++
++.listing-availability p {
++  min-width: 0;
++  color: var(--color-ink);
++  font-size: var(--text-sm);
++  font-weight: 650;
++}
++
+@@ -2483,0 +2513,5 @@ legend {
++.listing-summary__note--sold {
++  color: var(--color-danger);
++  font-weight: 650;
++}
++
+diff --git a/components/listing/listing-detail.tsx b/components/listing/listing-detail.tsx
+index 599a0ac..82b2cba 100644
+--- a/components/listing/listing-detail.tsx
++++ b/components/listing/listing-detail.tsx
+@@ -13 +13 @@ import { StatePanel } from "@/components/ui/state-panel";
+-import { formatPrice } from "@/lib/data";
++import { formatPrice, isSoldProduct } from "@/lib/data";
+@@ -47,0 +48 @@ export function ListingDetail({ slug }: { slug: string }) {
++  const isSold = isSoldProduct(product);
+@@ -78,0 +80,7 @@ export function ListingDetail({ slug }: { slug: string }) {
++        {isSold && (
++          <div className="listing-availability" role="status">
++            <Badge tone="danger" data-testid="sold-state"><PackageCheck size={14} aria-hidden="true" /> Sold</Badge>
++            <p id="listing-sold-guidance">This item has found a new home. Seller contact is closed.</p>
++          </div>
++        )}
++
+@@ -163 +171,7 @@ export function ListingDetail({ slug }: { slug: string }) {
+-                <Button variant="primary" size="lg" onClick={() => openChat(product)}>
++                <Button
++                  variant="primary"
++                  size="lg"
++                  onClick={() => openChat(product)}
++                  disabled={isSold}
++                  aria-describedby={isSold ? "listing-sold-guidance" : undefined}
++                >
+@@ -179,2 +193,3 @@ export function ListingDetail({ slug }: { slug: string }) {
+-              <div className="listing-summary__note">
+-                <Check size={15} aria-hidden="true" /> Make an offer through chat
++              <div className={cn("listing-summary__note", isSold && "listing-summary__note--sold")}>
++                {isSold ? <PackageCheck size={15} aria-hidden="true" /> : <Check size={15} aria-hidden="true" />}
++                {isSold ? "Sold — contact is closed" : "Make an offer through chat"}
+@@ -201 +216 @@ export function ListingDetail({ slug }: { slug: string }) {
+-        <div><strong>{formatPrice(product.price)}</strong><span>{product.condition}</span></div>
++        <div><strong>{formatPrice(product.price)}</strong><span>{isSold ? "Sold · contact closed" : product.condition}</span></div>
+@@ -205 +220,6 @@ export function ListingDetail({ slug }: { slug: string }) {
+-        <Button variant="primary" onClick={() => openChat(product)}><MessageCircle size={17} /> Message</Button>
++        <Button
++          variant="primary"
++          onClick={() => openChat(product)}
++          disabled={isSold}
++          aria-describedby={isSold ? "listing-sold-guidance" : undefined}
++        ><MessageCircle size={17} /> Message</Button>
+diff --git a/components/listing/seller-card.tsx b/components/listing/seller-card.tsx
+index bdc2faf..7f003a7 100644
+--- a/components/listing/seller-card.tsx
++++ b/components/listing/seller-card.tsx
+@@ -5,0 +6 @@ import { Button } from "@/components/ui/button";
++import { isSoldProduct } from "@/lib/data";
+@@ -9,0 +11 @@ export function SellerCard({ product }: { product: Product }) {
++  const isSold = isSoldProduct(product);
+@@ -30 +32,8 @@ export function SellerCard({ product }: { product: Product }) {
+-      <Button variant="primary" size="lg" className="seller-card__button" onClick={() => openChat(product)}>
++      <Button
++        variant="primary"
++        size="lg"
++        className="seller-card__button"
++        onClick={() => openChat(product)}
++        disabled={isSold}
++        aria-describedby={isSold ? "listing-sold-guidance" : undefined}
++      >
+diff --git a/components/product/product-card.tsx b/components/product/product-card.tsx
+index cab6f51..a4e7444 100644
+--- a/components/product/product-card.tsx
++++ b/components/product/product-card.tsx
+@@ -6 +6 @@ import { ProductArt } from "@/components/product/product-art";
+-import { ConditionBadge } from "@/components/ui/badge";
++import { Badge, ConditionBadge } from "@/components/ui/badge";
+@@ -8 +8 @@ import { useMarketplace } from "@/components/providers/marketplace-provider";
+-import { formatPrice } from "@/lib/data";
++import { formatPrice, isSoldProduct } from "@/lib/data";
+@@ -14,0 +15 @@ export function ProductCard({ product, priority = false }: { product: Product; p
++  const isSold = isSoldProduct(product);
+@@ -17 +18 @@ export function ProductCard({ product, priority = false }: { product: Product; p
+-    <article className={cn("product-card", priority && "product-card--priority")} data-testid="product-card" data-product-slug={product.slug}>
++    <article className={cn("product-card", priority && "product-card--priority")} data-testid="product-card" data-product-slug={product.slug} data-availability={product.availability}>
+@@ -22,0 +24 @@ export function ProductCard({ product, priority = false }: { product: Product; p
++          {isSold && <Badge tone="danger" data-testid="sold-state">Sold</Badge>}
+diff --git a/components/providers/marketplace-provider.tsx b/components/providers/marketplace-provider.tsx
+index 35b29ff..49bd4ef 100644
+--- a/components/providers/marketplace-provider.tsx
++++ b/components/providers/marketplace-provider.tsx
+@@ -119,0 +120,5 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++  const openChat = useCallback((product: Product) => {
++    if (product.availability === "sold") return;
++    setChatProduct(product);
++  }, []);
++
+@@ -127,0 +133 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++      availability: input.availability ?? "available",
+@@ -184 +190 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
+-      openChat: setChatProduct,
++      openChat,
+@@ -191 +197 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
+-    [allProducts, favoriteIds, toggleFavorite, addListing, closeChat, chatProduct, toasts, notify, dismissToast, hydrated],
++    [allProducts, favoriteIds, toggleFavorite, addListing, openChat, closeChat, chatProduct, toasts, notify, dismissToast, hydrated],
+diff --git a/components/sell/sell-flow.tsx b/components/sell/sell-flow.tsx
+index 4206cb2..3d7f393 100644
+--- a/components/sell/sell-flow.tsx
++++ b/components/sell/sell-flow.tsx
+@@ -120,0 +121 @@ export function SellFlow() {
++    availability: "available",
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..6cee926 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -83,0 +84 @@ Optional indicator dot → short label.
++- “Sold” uses the danger badge tone and explicit text; availability remains part of the product data rather than a visual-only override.
+@@ -147 +148 @@ Colored field → compositional vector object → subtle texture.
+-1. Visual and condition/fresh badges.
++1. Visual, availability, condition and fresh badges.
+@@ -159,0 +161 @@ Colored field → compositional vector object → subtle texture.
++- Sold cards retain their normal hierarchy and show a labelled `Sold` badge before condition metadata.
+@@ -221,0 +224 @@ Messages remain local to the drawer. Copy must not claim transport or delivery.
++- When a product is sold, the chat action is disabled and associated with the listing’s sold-state guidance.
+diff --git a/docs/design-patterns.md b/docs/design-patterns.md
+index c344da1..3bc2df0 100644
+--- a/docs/design-patterns.md
++++ b/docs/design-patterns.md
+@@ -116,0 +117,4 @@ Every product shows a labelled condition badge with a dot and text. The detail p
++### Availability
++
++Availability is product data (`available` or `sold`). Sold products keep their condition badge and browsing actions, but show a labelled `Sold` badge and disable every seller-contact action. The listing route explains that contact is closed so the disabled controls always have visible guidance. Availability must never rely on colour alone.
++
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..4056cd2 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -117,0 +118 @@ A product matches if its title, category, location, description, or tags contain
++| Sold | Visible `Sold` status; message and chat actions are disabled with explanatory copy, while browsing, saving and sharing remain available |
+@@ -125,0 +127 @@ A product matches if its title, category, location, description, or tags contain
++- Sold listings expose visible sold status and no enabled seller-contact action.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..400d4a5 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -82,0 +83 @@ export const products: Product[] = [
++    availability: "available",
+@@ -105,0 +107 @@ export const products: Product[] = [
++    availability: "available",
+@@ -128,0 +131 @@ export const products: Product[] = [
++    availability: "available",
+@@ -150,0 +154 @@ export const products: Product[] = [
++    availability: "sold",
+@@ -172,0 +177 @@ export const products: Product[] = [
++    availability: "available",
+@@ -195,0 +201 @@ export const products: Product[] = [
++    availability: "available",
+@@ -217,0 +224 @@ export const products: Product[] = [
++    availability: "available",
+@@ -239,0 +247 @@ export const products: Product[] = [
++    availability: "available",
+@@ -261,0 +270 @@ export const products: Product[] = [
++    availability: "available",
+@@ -283,0 +293 @@ export const products: Product[] = [
++    availability: "available",
+@@ -304,0 +315,2 @@ export const getSeedProductBySlug = (slug: string) => products.find((product) =>
++export const isSoldProduct = (product: Pick<Product, "availability">) => product.availability === "sold";
++
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..9c234bd 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -2,0 +3,2 @@ export type Condition = "Like new" | "Good" | "Well used";
++export type ProductAvailability = "available" | "sold";
++
+@@ -40,0 +43 @@ export type Product = {
++  availability: ProductAvailability;
+@@ -63,0 +67 @@ export type PublishedListingInput = {
++  availability?: ProductAvailability;

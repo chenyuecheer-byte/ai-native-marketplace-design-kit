@@ -15,7 +15,7 @@ Evaluate whether the Sift prototype:
 
 | Item | Value |
 | --- | --- |
-| Date | 2026-12-08 |
+| Date | 2026-12-09 |
 | OS | macOS, local desktop runtime |
 | Browser | Google Chrome, headless via Playwright 1.65.2 |
 | Framework | Next.js 16.5.1, React 19.3.1 |
@@ -151,86 +151,62 @@ Final:
 - Ten seeded products plus locally published products.
 - Complete discover, evaluate, save, chat-demo, and publish flows.
 - Semantic token system and documented components.
-- Responsive 2/2/2/4 product grid.
+- Responsive product grid: 2 columns at 390/717px, 3 at 834px, 4 at 1440px.
 - 20/20 responsive route/viewport checks had no horizontal overflow.
 - 0 final axe violations across five routes.
 
 The baseline was created in this workspace because the supplied repository was empty. It is not represented as a third-party starter.
 
-## 8. Controlled experiment: with vs. without project skills
+## 8. Controlled Agent Skills experiment
 
-### Research question
+Full English report: [`evaluation/reports/phase2-evaluation.md`](evaluation/reports/phase2-evaluation.md).
 
-Do the custom Agent Skills improve consistency and reduce review effort when an AI coding agent extends the Sift prototype?
+### Design
 
-### Hypothesis
+- Base commit: `9f24fc2`.
+- Model flag: `deepseek-v4.1-flash`.
+- 3 tasks: sold state, seller transaction history, responsive saved searches.
+- 2 runs per task per condition: 12 official independent sessions.
+- Isolation: separate worktrees outside the main repository.
+- Control: project Skills physically removed, Skill-specific rules removed, `skip_host_skill_discovery` enabled.
+- Treatment: project Skills retained and `prototype-generation` required.
+- External harness evaluated functionality, axe, responsive behavior, reuse, token use, screenshots and diffs.
+- Blind evaluator reviewed only anonymized Run IDs and evidence.
 
-With the skills, an agent should produce fewer token violations, higher existing-component reuse, and fewer review findings, while likely taking longer because it is required to inspect more context.
+### Actual result
 
-### Conditions
+| Metric | Control | Treatment |
+| --- | ---: | ---: |
+| Functional success | 6/6 | 6/6 |
+| Median reuse rate | 100% | 100% |
+| Median token compliance | 100% | 100% |
+| Axe violation nodes | 0 | 3 |
+| Responsive checks | 20/20 | 20/20 |
+| Blind medium/high findings | 1 | 1 |
+| Skill load evidence | 0/6 | 6/6 |
+| Median execution time | 276.68s | 278.67s |
 
-**Control**
+The experiment found no evidence that the Skill improved these measured outcomes in this small sample. Treatment exposed one real accessible-name failure in R03. That failure led to a new explicit accessible-name rule in `prototype-generation`.
 
-- Same repository and model.
-- No project skill invocation.
-- Agent receives only the feature request.
+A separate post-iteration `PV-T03-R1` run loaded the revised Skill and passed functional, responsive and axe checks. It is not folded into the original comparison.
 
-**Treatment**
+Raw data:
 
-- Same repository and model.
-- Agent must read and follow the matching `.agents/skills/<name>/SKILL.md`.
-- Agent must report reuse decisions and acceptance evidence.
+- `evaluation/raw-results/phase2-metrics.json`
+- `evaluation/raw-results/phase2-summary.json`
+- `evaluation/raw-results/phase2-design-review.json`
+- `evaluation/raw-results/diffs/`
+- `evaluation/raw-results/screenshots/`
+- `evaluation/raw-results/post-skill-validation/`
 
-### Tasks
-
-Use six independent tasks, randomized and counterbalanced:
-
-1. Add a condition-and-distance filter to Explore.
-2. Add a compact seller-history block to listing detail.
-3. Add a two-step offer flow to the chat drawer.
-4. Add a sold-state variant to product cards and detail.
-5. Add a responsive saved-search screen.
-6. Add a new “kitchen” category with products and state coverage.
-
-### Metrics
-
-- **Task success:** flow runs, no console errors, required states present.
-- **Reuse rate:** reused existing components/tokens ÷ total UI elements implemented.
-- **Token drift:** count of raw spacing/color/radius values introduced.
-- **Design-contract pass:** project design-contract tests and manual checklist.
-- **Accessibility:** axe violations and keyboard review findings.
-- **Review effort:** number of medium/high design-review comments.
-- **Test completeness:** required tests added and passing.
-- **Implementation time:** wall-clock from task start to validated result.
-- **Diff scope:** files and lines changed, used as context rather than a quality proxy.
-
-### Procedure
-
-1. Reset both arms to the same commit.
-2. Assign six tasks per arm across at least three runs each.
-3. Record the agent transcript, final diff, and test commands.
-4. Run one evaluator-blind design review using a shared rubric.
-5. Compare median metric values and preserve raw results.
-6. Report negative or neutral outcomes as well as positive ones.
-
-### Guardrails
-
-- No cherry-picking successful runs.
-- No fabricated performance or productivity percentages.
-- Treat implementation time as noisy and machine-dependent.
-- Have a human confirm visual and interaction claims.
-- Publish unsuccessful tasks and failures.
-
-### Current status
-
-The experiment protocol is designed but has **not** been executed. This repository does not claim that the skills caused any measured productivity or quality improvement. The delivered evaluation covers only the application, automated tests, screenshots, and audits actually run here.
+No experimental UI was merged into production.
 
 ## 9. Threats to validity
 
 - Demo data and locally published content are not representative production traffic.
 - Playwright uses one browser engine.
 - Automated accessibility checks do not replace manual screen-reader testing.
-- The gallery uses vector art rather than real user photography.
+- Seed galleries use vector art; user-published listings can display one locally stored photo.
 - Test timing is not a performance benchmark.
 - Visual design assessment still requires human judgment.
 

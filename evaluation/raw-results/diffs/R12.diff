@@ -1,0 +1,259 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..7f0fe67 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2562,0 +2563,96 @@ legend {
++.seller-history {
++  min-width: 0;
++  margin-top: var(--space-4);
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.seller-history__header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-2);
++}
++
++.seller-history__header h3 {
++  font-size: 0.76rem;
++  font-weight: 720;
++  line-height: 1.25;
++}
++
++.seller-history__note {
++  color: var(--color-ink-faint);
++  font-size: 0.57rem;
++  font-weight: 680;
++  letter-spacing: 0.07em;
++  line-height: 1.3;
++  text-transform: uppercase;
++  white-space: nowrap;
++}
++
++.seller-history__list {
++  margin: var(--space-2) 0 0;
++  padding: 0;
++  list-style: none;
++}
++
++.seller-history__item {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: start;
++  gap: var(--space-3);
++  min-width: 0;
++  padding: var(--space-2) 0;
++}
++
++.seller-history__item + .seller-history__item {
++  border-top: 1px solid var(--color-line);
++}
++
++.seller-history__copy {
++  display: grid;
++  min-width: 0;
++  gap: 1px;
++}
++
++.seller-history__copy strong {
++  overflow-wrap: anywhere;
++  font-size: 0.69rem;
++  font-weight: 650;
++  line-height: 1.35;
++}
++
++.seller-history__copy time {
++  color: var(--color-ink-faint);
++  font-size: 0.61rem;
++  line-height: 1.35;
++}
++
++.seller-history__outcome {
++  display: grid;
++  justify-items: end;
++  gap: 4px;
++  min-width: 0;
++}
++
++.seller-history__outcome > span {
++  font-family: var(--font-display);
++  font-size: 0.8rem;
++  font-weight: 650;
++  line-height: 1.2;
++  white-space: nowrap;
++}
++
++.seller-history__status.badge {
++  min-height: 19px;
++  padding: 3px 7px;
++  font-size: 0.56rem;
++  letter-spacing: 0.02em;
++}
++
++.seller-history__empty {
++  margin-top: var(--space-2);
++  color: var(--color-ink-faint);
++  font-size: 0.66rem;
++}
++
+diff --git a/components/listing/seller-card.tsx b/components/listing/seller-card.tsx
+index bdc2faf..8b0dbe1 100644
+--- a/components/listing/seller-card.tsx
++++ b/components/listing/seller-card.tsx
+@@ -2,0 +3 @@
++import { useId } from "react";
+@@ -4,0 +6 @@ import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
+@@ -5,0 +8 @@ import { Button } from "@/components/ui/button";
++import { formatPrice } from "@/lib/data";
+@@ -7,0 +11,10 @@ import type { Product } from "@/lib/types";
++const transactionDateFormatter = new Intl.DateTimeFormat("en-SG", {
++  day: "numeric",
++  month: "short",
++  year: "numeric",
++  timeZone: "UTC",
++});
++
++const formatTransactionDate = (date: string) =>
++  transactionDateFormatter.format(new Date(`${date}T00:00:00Z`));
++
+@@ -9,0 +23,3 @@ export function SellerCard({ product }: { product: Product }) {
++  const historyHeadingId = useId();
++  const transactions = product.seller.transactions ?? [];
++
+@@ -29,0 +46,29 @@ export function SellerCard({ product }: { product: Product }) {
++      <section className="seller-history" data-testid="seller-history" aria-labelledby={historyHeadingId}>
++        <div className="seller-history__header">
++          <h3 id={historyHeadingId}>Recent transactions</h3>
++          <span className="seller-history__note">Demo history</span>
++        </div>
++        {transactions.length > 0 ? (
++          <ul className="seller-history__list">
++            {transactions.slice(0, 3).map((transaction) => (
++              <li key={transaction.id} className="seller-history__item" data-testid="transaction-row">
++                <div className="seller-history__copy">
++                  <strong>{transaction.item}</strong>
++                  <time dateTime={transaction.date}>{formatTransactionDate(transaction.date)}</time>
++                </div>
++                <div className="seller-history__outcome">
++                  <span>{formatPrice(transaction.amount)}</span>
++                  <Badge
++                    tone={transaction.status === "Completed" ? "success" : "warning"}
++                    className="seller-history__status"
++                  >
++                    {transaction.status}
++                  </Badge>
++                </div>
++              </li>
++            ))}
++          </ul>
++        ) : (
++          <p className="seller-history__empty">No completed transactions yet.</p>
++        )}
++      </section>
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..2ec00b6 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -219,0 +220,2 @@ Messages remain local to the drawer. Copy must not claim transport or delivery.
++- Recent transactions stay inside the seller card as compact rows with item, date, amount, and text status. Seeded records are labelled as demo history and are not payment evidence.
++- An empty transaction history states that no completed transactions are available yet.
+diff --git a/docs/design-patterns.md b/docs/design-patterns.md
+index c344da1..86f15c8 100644
+--- a/docs/design-patterns.md
++++ b/docs/design-patterns.md
+@@ -131,0 +132 @@ A compact seller row appears on cards. The detail page expands it into:
++- a compact recent-transaction history;
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..fcc123b 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -107,0 +108 @@ A product matches if its title, category, location, description, or tags contain
++- Recent demo transaction history with item, date, SGD amount, and completion status.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..cf47d06 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1 +1 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, Seller, SellerTransaction } from "@/lib/types";
+@@ -13,0 +14,33 @@ export const categories: Array<{ label: Category | "All"; icon: string }> = [
++const transactionsBySeller: Record<string, SellerTransaction[]> = {
++  mika: [
++    { id: "txn-mika-01", item: "Olympus XA2 film camera", date: "2026-11-28", amount: 145, status: "Completed" },
++    { id: "txn-mika-02", item: "Fujifilm Instax Mini 11", date: "2026-11-16", amount: 62, status: "Completed" },
++    { id: "txn-mika-03", item: "Braun alarm clock", date: "2026-10-29", amount: 34, status: "Completed" },
++  ],
++  nadia: [
++    { id: "txn-nadia-01", item: "Teak side table", date: "2026-11-30", amount: 88, status: "Completed" },
++    { id: "txn-nadia-02", item: "Linen cushion set", date: "2026-11-19", amount: 32, status: "Completed" },
++    { id: "txn-nadia-03", item: "Ceramic planter", date: "2026-11-02", amount: 26, status: "Completed" },
++  ],
++  joel: [
++    { id: "txn-joel-01", item: "Audio-Technica headphones", date: "2026-11-24", amount: 120, status: "Completed" },
++    { id: "txn-joel-02", item: "USB condenser microphone", date: "2026-11-08", amount: 75, status: "Completed" },
++    { id: "txn-joel-03", item: "Leather desk mat", date: "2026-10-21", amount: 24, status: "Completed" },
++  ],
++  aisha: [
++    { id: "txn-aisha-01", item: "Stoneware dinner set", date: "2026-11-27", amount: 95, status: "Completed" },
++    { id: "txn-aisha-02", item: "Rattan market basket", date: "2026-11-11", amount: 28, status: "Completed" },
++    { id: "txn-aisha-03", item: "Glass pendant lamp", date: "2026-10-26", amount: 60, status: "Completed" },
++  ],
++  ben: [
++    { id: "txn-ben-01", item: "Mechanical keyboard", date: "2026-11-22", amount: 82, status: "Completed" },
++    { id: "txn-ben-02", item: "Portable speaker", date: "2026-11-05", amount: 45, status: "Completed" },
++    { id: "txn-ben-03", item: "USB-C travel dock", date: "2026-10-18", amount: 55, status: "Completed" },
++  ],
++  priya: [
++    { id: "txn-priya-01", item: "Vintage chore jacket", date: "2026-11-29", amount: 70, status: "Completed" },
++    { id: "txn-priya-02", item: "Canvas market tote", date: "2026-11-14", amount: 22, status: "Completed" },
++    { id: "txn-priya-03", item: "Leather ankle boots", date: "2026-10-24", amount: 48, status: "Completed" },
++  ],
++};
++
+@@ -23,0 +57 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.mika,
+@@ -33,0 +68 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.nadia,
+@@ -43,0 +79 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.joel,
+@@ -53,0 +90 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.aisha,
+@@ -63,0 +101 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.ben,
+@@ -73,0 +112 @@ const sellers: Record<string, Seller> = {
++    transactions: transactionsBySeller.priya,
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..1812427 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -24,0 +25,10 @@ export type ProductArtKind =
++export type SellerTransactionStatus = "Completed" | "Refunded";
++
++export type SellerTransaction = {
++  id: string;
++  item: string;
++  date: string;
++  amount: number;
++  status: SellerTransactionStatus;
++};
++
+@@ -33,0 +44 @@ export type Seller = {
++  transactions?: SellerTransaction[];
+diff --git a/tests/core-flows.spec.ts b/tests/core-flows.spec.ts
+index 074b2f6..6e18397 100644
+--- a/tests/core-flows.spec.ts
++++ b/tests/core-flows.spec.ts
+@@ -32,0 +33,9 @@ test.describe("Marketplace core flows", () => {
++    const sellerHistory = page.getByTestId("seller-history");
++    await expect(sellerHistory.getByRole("heading", { name: "Recent transactions" })).toBeVisible();
++    const transactionRows = sellerHistory.getByTestId("transaction-row");
++    await expect(transactionRows).toHaveCount(3);
++    for (const row of await transactionRows.all()) {
++      await expect(row.locator("time")).toBeVisible();
++      await expect(row).toContainText("S$");
++      await expect(row).toContainText("Completed");
++    }

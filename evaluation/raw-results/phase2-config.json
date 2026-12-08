@@ -1,0 +1,32 @@
+{
+  "protocolVersion": "phase2-v1",
+  "baseCommit": "9f24fc2bef59688fd01c72b6df5657fa7ece8c07",
+  "modelRequested": "deepseek-v4.1-flash",
+  "codexCliVersion": "codex-cli 0.169.1",
+  "runsPerTaskPerCondition": 2,
+  "totalRuns": 12,
+  "taskBatches": {
+    "T01": 3,
+    "T02": 4,
+    "T03": 4
+  },
+  "concurrency": "T01 remainder: 3; T02: 4; T03: 4; R01 ran alone",
+  "commonProjectRules": ["AGENTS.md", "CLAUDE.md"],
+  "controlIsolation": [
+    "worktrees outside the main repository under /private/tmp",
+    "project .agents and .claude removed in Control",
+    "Skill-specific AGENTS/CLAUDE sections removed in Control",
+    "Codex skip_host_skill_discovery enabled in Control"
+  ],
+  "treatmentIsolation": [
+    "worktrees outside the main repository under /private/tmp",
+    "project Skills preserved and auto-discovered",
+    "prototype-generation Skill required by prompt"
+  ],
+  "sharedEnvironmentSetup": "Conditional Turbopack additional-root support in next.config.ts for shared node_modules; excluded from task diff metrics.",
+  "calibration": {
+    "control": "NONE",
+    "treatment": ["design-handover", "design-review", "prototype-generation"]
+  },
+  "note": "The CLI was invoked with the same model flag for every run. CLI stderr contained fallback model-metadata warnings; all runs shared identical flags and environment."
+}

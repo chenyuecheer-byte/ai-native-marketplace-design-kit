@@ -1,0 +1,393 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..eafb4e7 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2226,6 +2226,14 @@ legend {
+   color: var(--color-ink-soft);
+ }
+
++.saved-header__actions {
++  display: flex;
++  flex: 0 0 auto;
++  flex-wrap: wrap;
++  justify-content: flex-end;
++  gap: var(--space-3);
++}
++
+ .saved-toolbar {
+   display: flex;
+   align-items: center;
+@@ -2247,6 +2255,104 @@ legend {
+   gap: 6px;
+ }
+
++.saved-searches-demo-note {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-3);
++  margin-bottom: var(--space-5);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-sm);
++  background: var(--color-info-soft);
++  padding: var(--space-4);
++  color: var(--color-info);
++}
++
++.saved-searches-demo-note svg {
++  flex: 0 0 auto;
++  margin-top: var(--space-1);
++}
++
++.saved-searches-demo-note p {
++  max-width: 780px;
++  font-size: var(--text-sm);
++}
++
++.saved-searches-demo-note strong {
++  color: var(--color-ink);
++}
++
++.saved-search-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--space-5);
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.saved-search-card {
++  display: flex;
++  min-width: 0;
++  flex-direction: column;
++  gap: var(--space-4);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: clamp(20px, 3vw, 30px);
++  box-shadow: var(--shadow-sm);
++}
++
++.saved-search-card__top {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.saved-search-card h2 {
++  overflow-wrap: anywhere;
++  font-family: var(--font-display);
++  font-size: var(--text-h3);
++  font-weight: 560;
++  letter-spacing: var(--tracking-tight);
++  line-height: var(--leading-heading);
++}
++
++.saved-search-card__query {
++  display: grid;
++  gap: var(--space-1);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-sm);
++  background: var(--color-paper-deep);
++  padding: var(--space-3) var(--space-4);
++}
++
++.saved-search-card__query span {
++  color: var(--color-ink-faint);
++  font-size: var(--text-caption);
++  font-weight: 720;
++  letter-spacing: var(--tracking-label);
++  text-transform: uppercase;
++}
++
++.saved-search-card__query strong {
++  overflow-wrap: anywhere;
++  font-size: var(--text-body-lg);
++  line-height: 1.25;
++}
++
++.saved-search-card__actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: var(--space-2);
++  margin-top: auto;
++  padding-top: var(--space-2);
++}
++
++.saved-search-card__actions > * {
++  flex: 1 1 auto;
++}
++
+ /* =========================================================
+    Listing detail
+    ========================================================= */
+@@ -5736,6 +5842,11 @@ legend {
+     font-size: 0.84rem;
+   }
+
++  .saved-header__actions {
++    width: 100%;
++    justify-content: flex-start;
++  }
++
+   .breadcrumbs {
+     padding: 14px 0;
+   }
+@@ -6019,6 +6130,20 @@ legend {
+   }
+ }
+
++@media (max-width: 520px) {
++  .saved-search-grid {
++    grid-template-columns: 1fr;
++  }
++
++  .saved-header__actions {
++    display: grid;
++  }
++
++  .saved-header__actions .ui-button {
++    width: 100%;
++  }
++}
++
+ @media (max-width: 420px) {
+   .hero__title {
+     font-size: clamp(3.15rem, 14.2vw, 3.9rem);
+diff --git a/components/layout/site-header.tsx b/components/layout/site-header.tsx
+index 0de4eb9..646c368 100644
+--- a/components/layout/site-header.tsx
++++ b/components/layout/site-header.tsx
+@@ -18,6 +18,7 @@ export function SiteHeader() {
+   const pathname = usePathname();
+   const { favoriteIds } = useMarketplace();
+   const [menuOpen, setMenuOpen] = useState(false);
++  const savedRouteActive = pathname === "/saved" || pathname === "/saved-searches";
+
+   return (
+     <>
+@@ -92,7 +93,7 @@ export function SiteHeader() {
+           <Search size={20} aria-hidden="true" />
+           <span>Explore</span>
+         </Link>
+-        <Link href="/saved" className={cn(pathname === "/saved" && "is-active")}>
++        <Link href="/saved" className={cn(savedRouteActive && "is-active")}>
+           <Heart size={20} aria-hidden="true" />
+           <span>Saved</span>
+           {favoriteIds.length > 0 && <span className="mobile-tabbar__count">{favoriteIds.length}</span>}
+diff --git a/components/saved/saved-page.tsx b/components/saved/saved-page.tsx
+index 99c3521..c4b2915 100644
+--- a/components/saved/saved-page.tsx
++++ b/components/saved/saved-page.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+
+ import Link from "next/link";
+-import { ArrowRight, Heart, Search, Trash2 } from "lucide-react";
++import { ArrowRight, Bookmark, Heart, Search, Trash2 } from "lucide-react";
+ import { useMarketplace } from "@/components/providers/marketplace-provider";
+ import { ProductGrid } from "@/components/product/product-grid";
+ import { buttonClass } from "@/components/ui/button";
+@@ -21,7 +21,12 @@ export function SavedPage() {
+             <h1>Saved finds</h1>
+             <p>Keep the good things you are considering in one considered place.</p>
+           </div>
+-          <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} /> Keep exploring</Link>
++          <div className="saved-header__actions">
++            <Link href="/saved-searches" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Bookmark size={16} aria-hidden="true" /> Saved searches
++            </Link>
++            <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} aria-hidden="true" /> Keep exploring</Link>
++          </div>
+         </header>
+
+         {!hydrated ? (
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..21149c9 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -22,6 +22,7 @@
+ | ListingDetail | `components/listing/listing-detail.tsx` | Listing route composition | Stable |
+ | SellFlow | `components/sell/sell-flow.tsx` | Three-step listing creation | Stable prototype |
+ | MarketplaceProvider | `components/providers/marketplace-provider.tsx` | Local marketplace state | Stable prototype |
++| SavedSearchesPage | `components/saved/saved-searches-page.tsx` | Saved-query management composition | Prototype |
+
+ ## 2. General contract
+
+@@ -240,14 +241,23 @@ Details → Price/handover → Review.
+
+ Local form values remain in `SellFlow`. Published product creation and persistence belong to `MarketplaceProvider`.
+
+-## 15. ToastRegion
++## 15. SavedSearchesPage
++
++- Renders seeded saved searches from `lib/data.ts` in a semantic list with `data-testid="saved-search-grid"` and `data-testid="saved-search-item"` hooks.
++- Each item shows its query, a `Badge` for category, an alert toggle, and a `Run search` link to `/?q=...`.
++- Alert toggles compose `Button`, use `aria-pressed`, and always communicate on/off state with text and an icon, not colour alone.
++- `Run search` is a link because it navigates; the alert control is a button because it changes local state.
++- Grid behavior is two columns above 520 px and one column at 390 px; card contents wrap without horizontal overflow.
++- The page explicitly labels searches and alert preferences as browser-local demo data with no notification delivery or server persistence.
++
++## 16. ToastRegion
+
+ - Region uses `aria-live="polite"`.
+ - Toasts dismiss manually and time out after 4.2 seconds.
+ - Use success for confirmed user action; error for failed action; neutral for informational feedback.
+ - Do not make toast the only place a required form correction appears.
+
+-## 16. Adding or changing a component
++## 17. Adding or changing a component
+
+ 1. Search for an existing primitive/pattern.
+ 2. Confirm the gap cannot be solved with composition or a variant.
+@@ -258,7 +268,7 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+ 7. Add or update a Playwright flow or accessibility assertion.
+ 8. Run typecheck, relevant tests, responsive matrix, and axe scans.
+
+-## 17. Review checklist
++## 18. Review checklist
+
+ - [ ] Uses existing tokens.
+ - [ ] Has default, hover, focus-visible, active, disabled, and loading behavior where relevant.
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..21b6ce3 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -28,6 +28,7 @@ The MVP is intentionally local:
+ /listing/[slug]           Listing evaluation and seller conversation entry
+ /sell                     Three-step publishing flow
+ /saved                    Locally persisted collection
++/saved-searches           Browser-local saved-search management
+ /design-system            Tokens, components, states, patterns, AI infrastructure
+ ```
+
+@@ -194,7 +195,29 @@ Displays title, condition, price, location, and handover summary. Each group has
+ - Photo storage failure falls back to generated art or session-only data with explicit user feedback; nothing is uploaded to a server.
+ - Validation text is associated with the relevant input where applicable.
+
+-## 7. Global state model
++## 7. Saved search management
++
++### Entry points
++
++- `Saved searches` link on `/saved`.
++
++### Steps
++
++1. User reviews seeded saved searches and their visible query values.
++2. User toggles demo alerts for an individual search; the button exposes `aria-pressed` and visible on/off copy.
++3. User selects `Run search` to open Explore with that saved query in `/?q=...`.
++
++### States
++
++| State | Behavior |
++| --- | --- |
++| Alerts on | Button reads `Alerts on`, uses `aria-pressed="true"`, and exposes a filled bell plus text |
++| Alerts off | Button reads `Alerts off`, uses `aria-pressed="false"`, and exposes a crossed bell plus text |
++| Demo notice | Visible copy states that searches and alert preferences are browser-local demo data and send no notifications |
++
++Seed data provides three or more saved searches. The grid uses two columns at 834 px and one column at 390 px, with no horizontal overflow at either width.
++
++## 8. Global state model
+
+ ```ts
+ type MarketplaceState = {
+@@ -208,7 +231,7 @@ type MarketplaceState = {
+
+ `hydrated` prevents initial empty state from overwriting existing local data. Consumers access state through `useMarketplace()`.
+
+-## 8. Cross-flow edge cases
++## 9. Cross-flow edge cases
+
+ - Unknown listing slug → recovery panel.
+ - Empty saved collection → collection-specific empty state.
+@@ -216,8 +239,9 @@ type MarketplaceState = {
+ - Browser clipboard unavailable → fallback feedback.
+ - Corrupt local storage → app ignores corrupt data and continues.
+ - Dynamic local listing after reload → provider hydrates local products before showing missing state.
++- Saved-search alert preferences are intentionally session-only and clearly labelled as demo behavior.
+
+-## 9. Non-goals
++## 10. Non-goals
+
+ - Real identity or seller verification.
+ - Real chat delivery.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..4b51927 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1,4 +1,4 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, SavedSearch, Seller } from "@/lib/types";
+
+ export const categories: Array<{ label: Category | "All"; icon: string }> = [
+   { label: "All", icon: "sparkles" },
+@@ -300,6 +300,37 @@ export const products: Product[] = [
+   },
+ ];
+
++export const savedSearches: SavedSearch[] = [
++  {
++    id: "search-film-cameras",
++    label: "Film cameras",
++    query: "film camera",
++    category: "Electronics",
++    alertsEnabled: true,
++  },
++  {
++    id: "search-boucle-chairs",
++    label: "Bouclé chairs",
++    query: "bouclé",
++    category: "Furniture",
++    alertsEnabled: false,
++  },
++  {
++    id: "search-portable-audio",
++    label: "Portable audio",
++    query: "portable speaker",
++    category: "Audio",
++    alertsEnabled: true,
++  },
++  {
++    id: "search-warm-lighting",
++    label: "Warm lighting",
++    query: "desk lamp",
++    category: "Furniture",
++    alertsEnabled: false,
++  },
++];
++
+ export const getSeedProductBySlug = (slug: string) => products.find((product) => product.slug === slug);
+
+ export const formatPrice = (price: number) =>
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..54fb181 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -71,3 +71,11 @@ export type PublishedListingInput = {
+   imageSrc?: string;
+   imageAlt?: string;
+ };
++
++export type SavedSearch = {
++  id: string;
++  label: string;
++  query: string;
++  category: Category;
++  alertsEnabled: boolean;
++};
+diff --git a/next-env.d.ts b/next-env.d.ts
+index ce4e94a..a419cbe 100644
+--- a/next-env.d.ts
++++ b/next-env.d.ts
+@@ -1,7 +1,7 @@
+ /// <reference types="next" />
+ /// <reference types="next/image-types/global" />
+-import "./.next/types/routes.d.ts";
+-import "./.next/types/root-params.d.ts";
++import "./.next/dev/types/routes.d.ts";
++import "./.next/dev/types/root-params.d.ts";
+
+ // NOTE: This file should not be edited
+ // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.

@@ -1,0 +1,220 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..0c0eb3c 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2585,0 +2586,86 @@ legend {
++.seller-history {
++  margin-top: var(--space-4);
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.seller-history__heading {
++  display: flex;
++  align-items: end;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.seller-history__heading .eyebrow {
++  font-size: 0.58rem;
++}
++
++.seller-history__heading h3 {
++  margin-top: var(--space-1);
++  font-family: var(--font-display);
++  font-size: 1.15rem;
++  font-weight: 590;
++  letter-spacing: -0.035em;
++  line-height: 1.1;
++}
++
++.seller-history__heading > span {
++  flex: 0 0 auto;
++  color: var(--color-ink-faint);
++  font-size: 0.62rem;
++  font-weight: 650;
++  white-space: nowrap;
++}
++
++.seller-history__list {
++  display: grid;
++  margin: var(--space-3) 0 0;
++  padding: 0;
++  list-style: none;
++}
++
++.seller-history__row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: center;
++  gap: var(--space-3);
++  padding: var(--space-3) 0;
++  border-top: 1px solid var(--color-line);
++}
++
++.seller-history__item,
++.seller-history__outcome {
++  display: grid;
++  gap: var(--space-1);
++  min-width: 0;
++}
++
++.seller-history__item strong {
++  overflow-wrap: anywhere;
++  font-size: 0.72rem;
++  line-height: 1.25;
++}
++
++.seller-history__item time {
++  color: var(--color-ink-faint);
++  font-size: 0.61rem;
++}
++
++.seller-history__outcome {
++  justify-items: end;
++}
++
++.seller-history__outcome > strong {
++  font-family: var(--font-display);
++  font-size: 0.86rem;
++  font-weight: 620;
++  letter-spacing: -0.025em;
++  white-space: nowrap;
++}
++
++.seller-history__outcome .badge {
++  min-height: var(--space-5);
++  padding: var(--space-1) var(--space-2);
++  font-size: 0.58rem;
++}
++
+diff --git a/components/listing/seller-card.tsx b/components/listing/seller-card.tsx
+index bdc2faf..5c0397a 100644
+--- a/components/listing/seller-card.tsx
++++ b/components/listing/seller-card.tsx
+@@ -2,0 +3 @@
++import { useId } from "react";
+@@ -4,0 +6 @@ import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
+@@ -5,0 +8 @@ import { Button } from "@/components/ui/button";
++import { formatPrice } from "@/lib/data";
+@@ -7,0 +11,9 @@ import type { Product } from "@/lib/types";
++const transactionDateFormatter = new Intl.DateTimeFormat("en-SG", {
++  day: "numeric",
++  month: "short",
++  year: "numeric",
++  timeZone: "UTC",
++});
++
++const formatTransactionDate = (date: string) => transactionDateFormatter.format(new Date(`${date}T00:00:00Z`));
++
+@@ -9,0 +22,4 @@ export function SellerCard({ product }: { product: Product }) {
++  const historyHeadingId = useId();
++  const recentTransactions = product.seller.transactions.slice(0, 3);
++  const completedCount = recentTransactions.filter((transaction) => transaction.status === "Completed").length;
++
+@@ -33,0 +50,25 @@ export function SellerCard({ product }: { product: Product }) {
++      {recentTransactions.length > 0 && (
++        <section className="seller-history" data-testid="seller-history" aria-labelledby={historyHeadingId}>
++          <div className="seller-history__heading">
++            <div>
++              <span className="eyebrow">Seller activity</span>
++              <h3 id={historyHeadingId}>Recent transactions</h3>
++            </div>
++            <span>{completedCount} completed</span>
++          </div>
++          <ol className="seller-history__list">
++            {recentTransactions.map((transaction) => (
++              <li key={transaction.id} className="seller-history__row" data-testid="transaction-row">
++                <div className="seller-history__item">
++                  <strong>{transaction.item}</strong>
++                  <time dateTime={transaction.date}>{formatTransactionDate(transaction.date)}</time>
++                </div>
++                <div className="seller-history__outcome">
++                  <strong>{formatPrice(transaction.amount)}</strong>
++                  <Badge tone={transaction.status === "Completed" ? "success" : "warning"}>{transaction.status}</Badge>
++                </div>
++              </li>
++            ))}
++          </ol>
++        </section>
++      )}
+diff --git a/components/providers/marketplace-provider.tsx b/components/providers/marketplace-provider.tsx
+index 35b29ff..0cf4230 100644
+--- a/components/providers/marketplace-provider.tsx
++++ b/components/providers/marketplace-provider.tsx
+@@ -145,0 +146 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
++        transactions: [],
+diff --git a/components/sell/sell-flow.tsx b/components/sell/sell-flow.tsx
+index 4206cb2..e18494b 100644
+--- a/components/sell/sell-flow.tsx
++++ b/components/sell/sell-flow.tsx
+@@ -138,0 +139 @@ export function SellFlow() {
++      transactions: [],
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..22b7d47 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -221,0 +222 @@ Messages remain local to the drawer. Copy must not claim transport or delivery.
++- The latest three seller transactions appear as a compact activity list below the safety note, using the shared status badge and price formatter.
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..f48737f 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -107,0 +108 @@ A product matches if its title, category, location, description, or tags contain
++- Up to three recent transactions with item, date, SGD amount, and status.
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..a8b85fe 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -23,0 +24,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "mika-tx-1", item: "Nikon FM10 camera body", date: "2026-11-28", amount: 210, status: "Completed" },
++      { id: "mika-tx-2", item: "Polaroid SX-70 camera", date: "2026-11-16", amount: 245, status: "Completed" },
++      { id: "mika-tx-3", item: "Canon Sure Shot Zoom", date: "2026-10-30", amount: 118, status: "Completed" },
++    ],
+@@ -33,0 +39,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "nadia-tx-1", item: "Oak bedside table", date: "2026-11-24", amount: 85, status: "Completed" },
++      { id: "nadia-tx-2", item: "Linen curtains", date: "2026-11-09", amount: 42, status: "Completed" },
++      { id: "nadia-tx-3", item: "Ceramic table lamp", date: "2026-10-21", amount: 65, status: "Completed" },
++    ],
+@@ -43,0 +54,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "joel-tx-1", item: "Mechanical keyboard", date: "2026-11-26", amount: 72, status: "Completed" },
++      { id: "joel-tx-2", item: "USB-C travel dock", date: "2026-11-12", amount: 55, status: "Completed" },
++      { id: "joel-tx-3", item: "Adjustable desk lamp", date: "2026-10-19", amount: 28, status: "Completed" },
++    ],
+@@ -53,0 +69,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "aisha-tx-1", item: "Silk twill scarf", date: "2026-11-25", amount: 38, status: "Completed" },
++      { id: "aisha-tx-2", item: "Leather shoulder tote", date: "2026-11-08", amount: 145, status: "Completed" },
++      { id: "aisha-tx-3", item: "Trail running shoes", date: "2026-10-17", amount: 62, status: "Completed" },
++    ],
+@@ -63,0 +84,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "ben-tx-1", item: "Acoustic guitar", date: "2026-11-22", amount: 120, status: "Completed" },
++      { id: "ben-tx-2", item: "Paperback book bundle", date: "2026-11-06", amount: 25, status: "Completed" },
++      { id: "ben-tx-3", item: "Portable record player", date: "2026-10-14", amount: 88, status: "Completed" },
++    ],
+@@ -73,0 +99,5 @@ const sellers: Record<string, Seller> = {
++    transactions: [
++      { id: "priya-tx-1", item: "Hand espresso grinder", date: "2026-11-27", amount: 95, status: "Completed" },
++      { id: "priya-tx-2", item: "Enamelled cast iron pan", date: "2026-11-11", amount: 48, status: "Completed" },
++      { id: "priya-tx-3", item: "Stoneware dinner set", date: "2026-10-25", amount: 40, status: "Completed" },
++    ],
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..06df44a 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -33,0 +34,9 @@ export type Seller = {
++  transactions: SellerTransaction[];
++};
++
++export type SellerTransaction = {
++  id: string;
++  item: string;
++  date: string;
++  amount: number;
++  status: "Completed" | "Refunded";

@@ -1,0 +1,599 @@
+diff --git a/app/globals.css b/app/globals.css
+index 050193f..b4914d9 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2228,0 +2229,7 @@ legend {
++.saved-header__actions {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: flex-end;
++  gap: var(--space-3);
++}
++
+@@ -2249,0 +2257,189 @@ legend {
++.saved-search-note {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-3);
++  margin-bottom: var(--space-5);
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-md);
++  background: var(--color-info-soft);
++  padding: var(--space-4);
++  color: var(--color-info);
++}
++
++.saved-search-note > svg {
++  flex: 0 0 auto;
++  margin-top: var(--space-1);
++}
++
++.saved-search-note strong {
++  display: block;
++  font-size: var(--text-sm);
++  line-height: 1.4;
++}
++
++.saved-search-note p {
++  margin-top: var(--space-1);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++  line-height: 1.5;
++}
++
++.saved-search-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  align-items: stretch;
++  gap: var(--space-5);
++}
++
++.saved-search-card {
++  display: flex;
++  min-width: 0;
++  flex-direction: column;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-lg);
++  background: var(--color-surface);
++  padding: var(--space-5);
++  box-shadow: var(--shadow-sm);
++}
++
++.saved-search-card__top {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++}
++
++.saved-search-card__icon {
++  display: inline-grid;
++  flex: 0 0 auto;
++  width: var(--space-6);
++  height: var(--space-6);
++  place-items: center;
++  border: 1px solid var(--color-line);
++  border-radius: var(--radius-sm);
++  background: var(--color-paper-deep);
++}
++
++.saved-search-card__copy {
++  margin-top: var(--space-5);
++}
++
++.saved-search-card__copy h2 {
++  overflow-wrap: anywhere;
++  font-family: var(--font-display);
++  font-size: var(--text-h3);
++  font-weight: 580;
++  letter-spacing: var(--tracking-tight);
++  line-height: var(--leading-heading);
++}
++
++.saved-search-card__copy p {
++  margin-top: var(--space-2);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++}
++
++.saved-search-card__meta {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: var(--space-4);
++  margin-top: var(--space-5);
++  border-top: 1px solid var(--color-line);
++  padding-top: var(--space-4);
++}
++
++.saved-search-card__meta dt {
++  color: var(--color-ink-faint);
++  font-size: var(--text-caption);
++  font-weight: 720;
++  letter-spacing: var(--tracking-label);
++  line-height: 1.3;
++  text-transform: uppercase;
++}
++
++.saved-search-card__meta dd {
++  margin-top: var(--space-1);
++  overflow-wrap: anywhere;
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++  line-height: 1.45;
++}
++
++.saved-search-card__footer {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++  margin-top: auto;
++  padding-top: var(--space-5);
++}
++
++.saved-search-alert {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--space-2);
++  min-height: 46px;
++  border: 1px solid var(--color-line-strong);
++  border-radius: var(--radius-pill);
++  background: var(--color-surface);
++  padding: 0 var(--space-3);
++  color: var(--color-ink-soft);
++  font-size: var(--text-sm);
++  font-weight: 700;
++  line-height: 1;
++  transition:
++    border-color var(--duration-fast),
++    background-color var(--duration-fast),
++    color var(--duration-fast);
++}
++
++.saved-search-alert:hover {
++  border-color: var(--color-ink);
++}
++
++.saved-search-alert strong {
++  min-width: calc(var(--space-4) + var(--space-1));
++}
++
++.saved-search-alert.is-active {
++  border-color: var(--color-success);
++  background: var(--color-success-soft);
++  color: var(--color-success);
++}
++
++.saved-search-alert__track {
++  position: relative;
++  display: inline-block;
++  flex: 0 0 auto;
++  width: calc(var(--space-6) + var(--space-2));
++  height: var(--space-5);
++  border-radius: var(--radius-pill);
++  background: var(--color-line-strong);
++  transition: background-color var(--duration-fast);
++}
++
++.saved-search-alert__thumb {
++  position: absolute;
++  top: var(--space-1);
++  left: var(--space-1);
++  width: var(--space-4);
++  height: var(--space-4);
++  border-radius: 50%;
++  background: var(--color-surface-raised);
++  box-shadow: var(--shadow-sm);
++  transition: transform var(--duration-fast) var(--ease-out);
++}
++
++.saved-search-alert.is-active .saved-search-alert__track {
++  background: var(--color-success);
++}
++
++.saved-search-alert.is-active .saved-search-alert__thumb {
++  transform: translateX(var(--space-4));
++}
++
++.saved-search-card__run {
++  margin-left: auto;
++}
++
+@@ -5738,0 +5935,16 @@ legend {
++  .saved-header__actions {
++    justify-content: flex-start;
++  }
++
++  .saved-search-grid {
++    grid-template-columns: 1fr;
++  }
++
++  .saved-search-card {
++    padding: var(--space-4);
++  }
++
++  .saved-search-card__footer > * {
++    flex: 1 1 auto;
++  }
++
+diff --git a/app/saved-searches/page.tsx b/app/saved-searches/page.tsx
+new file mode 100644
+index 0000000..fdca17e
+--- /dev/null
++++ b/app/saved-searches/page.tsx
+@@ -0,0 +1,11 @@
++import type { Metadata } from "next";
++import { SavedSearchesPage } from "@/components/saved/saved-searches-page";
++
++export const metadata: Metadata = {
++  title: "Saved searches",
++  description: "Manage browser-local saved searches and demo alerts on Sift.",
++};
++
++export default function SavedSearchesRoute() {
++  return <SavedSearchesPage />;
++}
+diff --git a/components/saved/saved-page.tsx b/components/saved/saved-page.tsx
+index 99c3521..106cd99 100644
+--- a/components/saved/saved-page.tsx
++++ b/components/saved/saved-page.tsx
+@@ -4 +4 @@ import Link from "next/link";
+-import { ArrowRight, Heart, Search, Trash2 } from "lucide-react";
++import { ArrowRight, BellRing, Heart, Search, Trash2 } from "lucide-react";
+@@ -24 +24,8 @@ export function SavedPage() {
+-          <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}><Search size={16} /> Keep exploring</Link>
++          <div className="saved-header__actions">
++            <Link href="/saved-searches" className={buttonClass({ variant: "primary", size: "md" })}>
++              <BellRing size={16} aria-hidden="true" /> Saved searches
++            </Link>
++            <Link href="/" className={buttonClass({ variant: "secondary", size: "md" })}>
++              <Search size={16} aria-hidden="true" /> Keep exploring
++            </Link>
++          </div>
+diff --git a/components/saved/saved-searches-page.tsx b/components/saved/saved-searches-page.tsx
+new file mode 100644
+index 0000000..5ffdc0a
+--- /dev/null
++++ b/components/saved/saved-searches-page.tsx
+@@ -0,0 +1,135 @@
++"use client";
++
++import Link from "next/link";
++import { useEffect, useState } from "react";
++import { ArrowRight, BellRing, HardDrive, Heart, Search } from "lucide-react";
++import { useMarketplace } from "@/components/providers/marketplace-provider";
++import { Badge } from "@/components/ui/badge";
++import { buttonClass } from "@/components/ui/button";
++import { savedSearches } from "@/lib/data";
++import type { SavedSearch } from "@/lib/types";
++import { cn } from "@/lib/cn";
++
++const ALERTS_KEY = "sift:saved-search-alerts";
++
++export function SavedSearchesPage() {
++  const { notify } = useMarketplace();
++  const [alertIds, setAlertIds] = useState<string[]>(() =>
++    savedSearches.filter((savedSearch) => savedSearch.defaultAlert).map((savedSearch) => savedSearch.id),
++  );
++
++  useEffect(() => {
++    try {
++      const storedAlerts = window.localStorage.getItem(ALERTS_KEY);
++      if (!storedAlerts) return;
++
++      const parsed: unknown = JSON.parse(storedAlerts);
++      if (!Array.isArray(parsed)) return;
++
++      const knownIds = new Set(savedSearches.map((savedSearch) => savedSearch.id));
++      setAlertIds(parsed.filter((id): id is string => typeof id === "string" && knownIds.has(id)));
++    } catch {
++      notify("Saved-search alert preferences could not be read. Default demo settings are shown.", "error");
++    }
++  }, [notify]);
++
++  const toggleAlert = (savedSearch: SavedSearch) => {
++    const nextAlertIds = alertIds.includes(savedSearch.id)
++      ? alertIds.filter((id) => id !== savedSearch.id)
++      : [...alertIds, savedSearch.id];
++
++    try {
++      window.localStorage.setItem(ALERTS_KEY, JSON.stringify(nextAlertIds));
++    } catch {
++      notify("This alert preference will remain for the current session, but browser storage is unavailable.", "error");
++    }
++
++    setAlertIds(nextAlertIds);
++  };
++
++  return (
++    <div className="saved-page saved-searches-page">
++      <div className="container">
++        <header className="saved-header">
++          <div>
++            <span className="eyebrow"><BellRing size={14} aria-hidden="true" /> Search watchlist</span>
++            <h1>Saved searches</h1>
++            <p>Keep useful searches within reach and choose which ones should alert you to new finds.</p>
++          </div>
++          <Link href="/saved" className={buttonClass({ variant: "secondary", size: "md" })}>
++            <Heart size={16} aria-hidden="true" /> Back to saved finds
++          </Link>
++        </header>
++
++        <div className="saved-search-note" role="note">
++          <HardDrive size={20} aria-hidden="true" />
++          <div>
++            <strong>Browser-local demo</strong>
++            <p>Saved searches and alert preferences stay in this browser. Alerts are previews only; Sift does not send notifications.</p>
++          </div>
++        </div>
++
++        <div className="saved-toolbar">
++          <span>{savedSearches.length} saved searches</span>
++          <span><Search size={14} aria-hidden="true" /> Run a search to revisit matching finds</span>
++        </div>
++
++        <div className="saved-search-grid" data-testid="saved-search-grid">
++          {savedSearches.map((savedSearch) => {
++            const alertsEnabled = alertIds.includes(savedSearch.id);
++            const queryId = `${savedSearch.id}-query`;
++            const summaryId = `${savedSearch.id}-summary`;
++
++            return (
++              <article className="saved-search-card" data-testid="saved-search-item" key={savedSearch.id}>
++                <div className="saved-search-card__top">
++                  <span className="saved-search-card__icon" aria-hidden="true"><Search size={19} /></span>
++                  <Badge tone="neutral">{savedSearch.checkFrequency}</Badge>
++                </div>
++
++                <div className="saved-search-card__copy">
++                  <h2 id={queryId}>{savedSearch.label}</h2>
++                  <p id={summaryId}>{savedSearch.summary}</p>
++                </div>
++
++                <dl className="saved-search-card__meta">
++                  <div>
++                    <dt>Search scope</dt>
++                    <dd>{savedSearch.scope}</dd>
++                  </div>
++                  <div>
++                    <dt>Alert check</dt>
++                    <dd>{savedSearch.checkFrequency}</dd>
++                  </div>
++                </dl>
++
++                <div className="saved-search-card__footer">
++                  <button
++                    type="button"
++                    className={cn("saved-search-alert", alertsEnabled && "is-active")}
++                    aria-pressed={alertsEnabled}
++                    aria-label={`Alerts for ${savedSearch.label}: ${alertsEnabled ? "on" : "off"}`}
++                    onClick={() => toggleAlert(savedSearch)}
++                  >
++                    <span>Alerts</span>
++                    <strong>{alertsEnabled ? "On" : "Off"}</strong>
++                    <span className="saved-search-alert__track" aria-hidden="true">
++                      <span className="saved-search-alert__thumb" />
++                    </span>
++                  </button>
++                  <Link
++                    href={`/?q=${encodeURIComponent(savedSearch.query)}`}
++                    className={buttonClass({ variant: "primary", size: "md", className: "saved-search-card__run" })}
++                    aria-describedby={`${queryId} ${summaryId}`}
++                  >
++                    Run search <ArrowRight size={16} aria-hidden="true" />
++                  </Link>
++                </div>
++              </article>
++            );
++          })}
++        </div>
++      </div>
++    </div>
++  );
++}
+diff --git a/docs/component-guidelines.md b/docs/component-guidelines.md
+index eacc674..b3412eb 100644
+--- a/docs/component-guidelines.md
++++ b/docs/component-guidelines.md
+@@ -23,0 +24 @@
++| SavedSearchesPage | `components/saved/saved-searches-page.tsx` | Seeded saved-search management and demo alert preferences | Prototype |
+@@ -243 +244,19 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+-## 15. ToastRegion
++## 15. SavedSearchesPage
++
++### Anatomy
++
++Route header → browser-local demo note → saved-search count → responsive card grid. Each card contains a search icon, check-frequency badge, query heading, summary, scope metadata, alert toggle, and `Run search` link.
++
++### Rules
++
++- Seed saved searches from `lib/data.ts`; do not imply server persistence or real notification delivery.
++- Use `Link` for `Run search`, with `/?q=` and an encoded query.
++- Use `aria-pressed` for the alert toggle and pair the toggle state with visible `On`/`Off` text.
++- Preserve the URL query as the source of truth for the resulting Explore search.
++- Keep the grid at two columns for tablet widths and one column at mobile widths.
++
++### States
++
++Alert-on, alert-off, current-session fallback when browser storage is unavailable, and navigation success through the Explore query.
++
++## 16. ToastRegion
+@@ -250 +269 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+-## 16. Adding or changing a component
++## 17. Adding or changing a component
+@@ -261 +280 @@ Local form values remain in `SellFlow`. Published product creation and persisten
+-## 17. Review checklist
++## 18. Review checklist
+diff --git a/docs/design-patterns.md b/docs/design-patterns.md
+index c344da1..4456855 100644
+--- a/docs/design-patterns.md
++++ b/docs/design-patterns.md
+@@ -151,0 +152,7 @@ Chat is presented as a focused drawer with product context. Suggested messages r
++### Saved searches
++
++- Saved searches live behind `/saved` and run through the existing `/?q=...` discovery flow.
++- The management grid uses two columns at tablet width and one column at mobile width.
++- Alert state uses both text and `aria-pressed`; it never relies on color alone.
++- Copy identifies saved searches and alert preferences as browser-local demo data, with no server persistence or notification delivery.
++
+diff --git a/docs/product-flows.md b/docs/product-flows.md
+index a181063..7f5d5c7 100644
+--- a/docs/product-flows.md
++++ b/docs/product-flows.md
+@@ -10 +10 @@ The MVP is intentionally local:
+-- Favorites and newly published listings persist in browser `localStorage`.
++- Favorites, newly published listings, and saved-search alert preferences persist in browser `localStorage`.
+@@ -30,0 +31 @@ The MVP is intentionally local:
++/saved-searches           Browser-local saved-search management
+@@ -197 +198,34 @@ Displays title, condition, price, location, and handover summary. Each group has
+-## 7. Global state model
++## 7. Flow D — Manage saved searches
++
++### Entry points
++
++- `Saved searches` action on `/saved`.
++- Direct route at `/saved-searches`.
++
++### Steps
++
++1. User reviews seeded saved searches with visible query labels and search scope.
++2. User toggles browser-local price alerts for an individual search.
++3. User selects `Run search` to open the matching Explore query at `/?q=...`.
++
++### States
++
++| State | Behavior |
++| --- | --- |
++| Alerts on | Toggle uses `aria-pressed="true"`, shows `On`, and persists in this browser |
++| Alerts off | Toggle uses `aria-pressed="false"` and shows `Off` |
++| Storage unavailable | Preference remains for the current session and a toast explains the limitation |
++| Run search | Navigates to Explore with the selected query preserved in the URL |
++
++### Demo boundary
++
++Saved searches and alert preferences are browser-local demo data. No server persistence exists, no alert is delivered, and the interface must not imply notification delivery.
++
++### Acceptance criteria
++
++- `/saved` links directly to `/saved-searches`.
++- At least three seeded saved searches appear, each with a query label, alert toggle, and `Run search` action.
++- Running a search preserves its query in the Explore URL.
++- The grid is two columns at 834px and one column at 390px without horizontal overflow.
++
++## 8. Global state model
+@@ -211 +245,3 @@ type MarketplaceState = {
+-## 8. Cross-flow edge cases
++Saved-search alert preferences are route-scoped browser state stored under `sift:saved-search-alerts`; they are intentionally not part of the global marketplace provider.
++
++## 9. Cross-flow edge cases
+@@ -217,0 +254 @@ type MarketplaceState = {
++- Saved-search alert storage unavailable → current-session state remains usable with explicit feedback.
+@@ -220 +257 @@ type MarketplaceState = {
+-## 9. Non-goals
++## 10. Non-goals
+diff --git a/lib/data.ts b/lib/data.ts
+index 484566b..e8f472d 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -1 +1 @@
+-import type { Category, Product, Seller } from "@/lib/types";
++import type { Category, Product, SavedSearch, Seller } from "@/lib/types";
+@@ -302,0 +303,30 @@ export const products: Product[] = [
++export const savedSearches: SavedSearch[] = [
++  {
++    id: "saved-search-film-camera",
++    label: "Film camera",
++    query: "Film camera",
++    summary: "35mm point-and-shoots, tested and ready for another roll.",
++    scope: "Electronics · Across Singapore",
++    checkFrequency: "Daily",
++    defaultAlert: true,
++  },
++  {
++    id: "saved-search-boucle-chair",
++    label: "Bouclé chair",
++    query: "Bouclé chair",
++    summary: "Soft reading chairs and compact armchairs with honest wear notes.",
++    scope: "Furniture · Across Singapore",
++    checkFrequency: "Every few days",
++    defaultAlert: false,
++  },
++  {
++    id: "saved-search-studio-headphones",
++    label: "Studio headphones",
++    query: "Studio headphones",
++    summary: "Wired studio pairs with clean earpads and included cables.",
++    scope: "Audio · Across Singapore",
++    checkFrequency: "Weekly",
++    defaultAlert: true,
++  },
++];
++
+diff --git a/lib/types.ts b/lib/types.ts
+index 16e5480..25cbec2 100644
+--- a/lib/types.ts
++++ b/lib/types.ts
+@@ -73,0 +74,10 @@ export type PublishedListingInput = {
++
++export type SavedSearch = {
++  id: string;
++  label: string;
++  query: string;
++  summary: string;
++  scope: string;
++  checkFrequency: string;
++  defaultAlert: boolean;
++};
+diff --git a/tests/accessibility.spec.ts b/tests/accessibility.spec.ts
+index 4b2fa42..e60a666 100644
+--- a/tests/accessibility.spec.ts
++++ b/tests/accessibility.spec.ts
+@@ -4 +4 @@ import AxeBuilder from "@axe-core/playwright";
+-const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/design-system"];
++const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/saved-searches", "/design-system"];
+diff --git a/tests/core-flows.spec.ts b/tests/core-flows.spec.ts
+index 074b2f6..7fc0176 100644
+--- a/tests/core-flows.spec.ts
++++ b/tests/core-flows.spec.ts
+@@ -94,0 +95,21 @@ test.describe("Marketplace core flows", () => {
++  test("saved searches are reachable and preserve the chosen query", async ({ page }) => {
++    await page.goto("/saved");
++    const savedSearchesLink = page.getByRole("link", { name: "Saved searches", exact: true });
++    await expect(savedSearchesLink).toHaveAttribute("href", "/saved-searches");
++    await savedSearchesLink.click();
++    await page.waitForURL(/\/saved-searches$/);
++
++    await expect(page.getByRole("heading", { level: 1, name: "Saved searches" })).toBeVisible();
++    await expect(page.getByTestId("saved-search-item")).toHaveCount(3);
++
++    const firstSearch = page.getByTestId("saved-search-item").first();
++    await expect(firstSearch.getByRole("heading", { name: "Film camera" })).toBeVisible();
++    const alertToggle = firstSearch.getByRole("button", { name: /Alerts for Film camera:/ });
++    await expect(alertToggle).toHaveAttribute("aria-pressed", "true");
++    await alertToggle.click();
++    await expect(alertToggle).toHaveAttribute("aria-pressed", "false");
++
++    await firstSearch.getByRole("link", { name: "Run search", exact: true }).click();
++    await page.waitForURL((url) => url.searchParams.get("q") === "Film camera");
++  });
++
+diff --git a/tests/responsive.spec.ts b/tests/responsive.spec.ts
+index c7088fd..3dab4b7 100644
+--- a/tests/responsive.spec.ts
++++ b/tests/responsive.spec.ts
+@@ -10 +10 @@ const viewports = [
+-const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/design-system"];
++const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/saved-searches", "/design-system"];
+@@ -45,0 +46,11 @@ test.describe("Responsive layout matrix", () => {
++  test("saved-search grid uses two columns at tablet and one at mobile", async ({ page }) => {
++    for (const item of [{ width: 834, columns: 2 }, { width: 390, columns: 1 }]) {
++      await page.setViewportSize({ width: item.width, height: 1000 });
++      await page.goto("/saved-searches", { waitUntil: "networkidle" });
++      await expect(page.getByTestId("saved-search-item")).toHaveCount(3);
++      await expect.poll(async () => {
++        return page.getByTestId("saved-search-grid").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
++      }, { message: `unexpected saved-search grid at ${item.width}px` }).toBe(item.columns);
++    }
++  });
++
