@@ -13,6 +13,8 @@ Sift treats design infrastructure as part of the product: reusable tokens and co
 
 The production deployment is public and does not require a Vercel account or login.
 
+**Portfolio case study:** [https://ai-native-marketplace-design-kit.vercel.app/portfolio](https://ai-native-marketplace-design-kit.vercel.app/portfolio)
+
 ![Sift Explore at wide viewport](docs/screenshots/final-home-wide.png)
 
 ## Why this project
@@ -48,6 +50,7 @@ The design direction is intentionally distinct from Carousell: warm paper, ink g
 - Reusable Button, Badge, ConditionBadge, Input, Textarea, FormField, StatePanel, Skeleton, ToastRegion, ProductArt, ProductCard, ProductGrid, SellerCard, and flow components.
 - Loading, empty, error, disabled, success, missing-content, and pressed states.
 - Interactive `/design-system` catalogue showing tokens, variants, states, patterns, and documentation links.
+- `/portfolio` case study with real product screenshots, measured design decisions, neutral agent-skill experiment results and explicit limitations.
 
 ### AI-native design infrastructure
 
@@ -69,7 +72,7 @@ The design direction is intentionally distinct from Carousell: warm paper, ink g
 - Axe WCAG 2.0/2.1 A/AA scans on five routes.
 - Design-contract tests for tokens, typography, component hierarchy, and state examples.
 - Before/after browser screenshots.
-- Documented with/without-skills experiment protocol, without fabricated productivity claims.
+- Completed 12-run with/without-skills experiment with anonymized blind review, raw metrics and a neutral-result report.
 
 ## Screenshots
 
@@ -81,9 +84,9 @@ The design direction is intentionally distinct from Carousell: warm paper, ink g
 | --- | --- |
 | ![Listing detail](docs/screenshots/final-listing-wide.png) | ![Publish flow](docs/screenshots/final-sell-foldable.png) |
 
-| Design system — wide |
-| --- |
-| ![Sift design system](docs/screenshots/final-design-system-wide.png) |
+| Design system — wide | Portfolio case study |
+| --- | --- |
+| ![Sift design system](docs/screenshots/final-design-system-wide.png) | [Open `/portfolio` live](https://ai-native-marketplace-design-kit.vercel.app/portfolio) |
 
 Baseline captures made before the redesign are available in [`docs/screenshots`](docs/screenshots).
 
@@ -131,6 +134,7 @@ components/
   sell/                      Progressive publishing
   chat/                      Seller conversation drawer
   design-system/             Living catalogue
+  portfolio/                 Hiring-manager case study
 lib/                         Domain types, seed data, formatting
 docs/                        Product, design, audit, evaluation, handover
 .agents/skills/              Canonical Agent Skills
@@ -251,16 +255,18 @@ The project skills encode a reuse gate: search tokens/components/docs, compose e
 - Product likes, reviews, and response times are seed content.
 - Chat traps keyboard focus and restores it to the opener, but still does not provide real message transport.
 - Automated accessibility testing does not replace manual screen-reader use.
-- The with/without-skills experiment is designed but not executed; no productivity improvement is claimed.
+- The 12-run experiment found no measured quality advantage for the custom Skill and included one Treatment accessibility failure; conclusions are limited to the small task sample.
 - Seed listings use original vector art; user-published listings can display a locally stored photo.
 
 ## Documentation
 
+- [Knowledge map](docs/knowledge-map.md)
 - [Product flows](docs/product-flows.md)
 - [Design patterns](docs/design-patterns.md)
 - [Component guidelines](docs/component-guidelines.md)
 - [Design audit](docs/design-audit.md)
 - [Evaluation](docs/evaluation.md)
+- [Phase 2 controlled experiment](evaluation/reports/phase2-evaluation.md)
 - [Handover](docs/handover.md)
 - [References and license notes](docs/references.md)
 

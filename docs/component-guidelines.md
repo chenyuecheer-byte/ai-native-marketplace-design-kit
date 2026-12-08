@@ -22,6 +22,7 @@
 | ListingDetail | `components/listing/listing-detail.tsx` | Listing route composition | Stable |
 | SellFlow | `components/sell/sell-flow.tsx` | Three-step listing creation | Stable prototype |
 | MarketplaceProvider | `components/providers/marketplace-provider.tsx` | Local marketplace state | Stable prototype |
+| PortfolioPage | `components/portfolio/portfolio-page.tsx` | Case-study presentation composition | Stable |
 
 ## 2. General contract
 

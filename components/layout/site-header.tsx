@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Menu, Plus, Search, UserRound, X } from "lucide-react";
+import { Heart, LayoutGrid, Menu, Plus, Search, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { useMarketplace } from "@/components/providers/marketplace-provider";
@@ -10,8 +10,9 @@ import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 const navItems = [
-  { href: "/", label: "Explore" },
-  { href: "/design-system", label: "Design system" },
+  { href: "/", label: "Explore", featured: false },
+  { href: "/design-system", label: "Design system", featured: false },
+  { href: "/portfolio", label: "Portfolio", featured: true },
 ];
 
 export function SiteHeader() {
@@ -42,7 +43,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn("desktop-nav__link", pathname === item.href && "is-active")}
+                className={cn("desktop-nav__link", item.featured && "desktop-nav__link--featured", pathname === item.href && "is-active")}
               >
                 {item.label}
               </Link>
@@ -52,6 +53,10 @@ export function SiteHeader() {
             <Link href="/saved" className="header-icon-link" aria-label={`Saved finds, ${favoriteIds.length} items`}>
               <Heart size={20} aria-hidden="true" />
               {favoriteIds.length > 0 && <span className="header-count">{favoriteIds.length}</span>}
+            </Link>
+            <Link href="/portfolio" className="header-portfolio-link">
+              <LayoutGrid size={16} aria-hidden="true" />
+              <span>Case study</span>
             </Link>
             <Link href="/sell" className={buttonClass({ variant: "primary", size: "md", className: "header-sell" })}>
               <Plus size={17} aria-hidden="true" />
@@ -83,6 +88,7 @@ export function SiteHeader() {
               <Link href="/saved" onClick={() => setMenuOpen(false)}>Saved finds ({favoriteIds.length})</Link>
               <Link href="/sell" onClick={() => setMenuOpen(false)}>Sell an item</Link>
               <Link href="/design-system" onClick={() => setMenuOpen(false)}>Design system</Link>
+              <Link href="/portfolio" onClick={() => setMenuOpen(false)}>Portfolio case study</Link>
             </div>
           </div>
         )}
@@ -105,10 +111,10 @@ export function SiteHeader() {
           <span className="mobile-tabbar__glyph" aria-hidden="true">S</span>
           <span>System</span>
         </Link>
-        <button type="button">
-          <UserRound size={20} aria-hidden="true" />
-          <span>You</span>
-        </button>
+        <Link href="/portfolio" className={cn(pathname === "/portfolio" && "is-active")}>
+          <LayoutGrid size={20} aria-hidden="true" />
+          <span>Portfolio</span>
+        </Link>
       </nav>
     </>
   );

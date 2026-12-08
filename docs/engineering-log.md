@@ -291,7 +291,40 @@ Product, design, component, evidence and Skill documents had overlapping rules a
 
 ## Phase 4 — Portfolio Case Study
 
-**Status:** Not started.
+### Task 4.1 — `/portfolio` hiring-manager narrative
+
+**Situation & Objective**
+
+The live product and evaluation evidence needed a hiring-manager-facing interpretation. The page must explain the project quickly, prove decisions with real screenshots and data, and avoid company-specific or fabricated impact claims.
+
+**Methodology**
+
+- Reuse the Sift type, color, action and surface system.
+- Generate optimized WebP previews from real production/local browser captures.
+- Use the current production deployment as the clean pre-Phase-1 “before” capture; use the post-audit local screenshot as “after”.
+- Organize the page into the ten requested sections plus quick links to Live Demo, Design System, GitHub and the Evaluation Report.
+- Include a real per-run results table and the neutral Phase 2 conclusion.
+- Add Portfolio entry points to desktop, compact-header, mobile navigation and footer.
+- Test the page for content completeness, navigation discoverability, responsive overflow and WCAG A/AA.
+
+**Implementation**
+
+- New `app/portfolio/page.tsx` and `components/portfolio/portfolio-page.tsx`.
+- New optimized assets under `public/portfolio/`.
+- Updated `SiteHeader` and `SiteFooter` with Portfolio routes.
+- Added `tests/portfolio.spec.ts`.
+- Added `/portfolio` to responsive, accessibility and screenshot suites.
+- Added `devIndicators: false` so local evidence screenshots do not show framework debugging chrome.
+
+**Evidence**
+
+- `docs/screenshots/audit-2026-12-09/portfolio-wide-viewport.png`
+- `docs/screenshots/audit-2026-12-09/portfolio-mobile-viewport.png`
+- Section captures: `portfolio-section-*.png`
+- Portfolio tests cover 10 sections, 12 result rows, real image decoding and all four destination links.
+- Initial axe scan found low-contrast metadata in colored cards and table headers; contrast was raised and the Portfolio scan passed.
+
+**Status:** Completed; final site-wide screenshots and deployment verification remain in Phase 5.
 
 ## Phase 5 — Final Verification and Deployment
 

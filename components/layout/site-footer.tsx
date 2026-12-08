@@ -9,7 +9,7 @@ const footerLinks = [
   },
   {
     title: "For the team",
-    links: ["Design system", "Component guidelines", "Product flows", "Design audit"],
+    links: ["Portfolio case study", "Design system", "Component guidelines", "Evaluation report", "Design audit"],
   },
 ];
 
@@ -28,7 +28,7 @@ export function SiteFooter() {
               <div key={group.title}>
                 <h3>{group.title}</h3>
                 {group.links.map((link) => (
-                  <Link key={link} href={link === "Design system" ? "/design-system" : link === "Explore finds" ? "/" : "/design-system#docs"}>
+                  <Link key={link} href={link === "Portfolio case study" ? "/portfolio" : link === "Design system" ? "/design-system" : link === "Evaluation report" ? "https://github.com/chenyuecheer-byte/ai-native-marketplace-design-kit/blob/main/evaluation/reports/phase2-evaluation.md" : link === "Explore finds" ? "/" : "/design-system#docs"}>
                     {link}
                   </Link>
                 ))}
@@ -40,7 +40,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} Sift concept. Not affiliated with Carousell.</p>
           <div>
             <span>Independent portfolio project</span>
-            <Link href="/design-system">Built with intention <ArrowUpRight size={14} /></Link>
+            <Link href="/portfolio">View portfolio case study <ArrowUpRight size={14} /></Link>
           </div>
         </div>
       </div>

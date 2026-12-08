@@ -7,7 +7,7 @@ const viewports = [
   { name: "wide", width: 1440, height: 1000 },
 ];
 
-const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/design-system"];
+const routes = ["/", "/listing/olympus-mju-ii-film-camera", "/sell", "/saved", "/design-system", "/portfolio"];
 
 test.describe("Responsive layout matrix", () => {
   for (const viewport of viewports) {

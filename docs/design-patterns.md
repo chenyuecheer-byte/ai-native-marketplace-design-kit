@@ -174,6 +174,19 @@ Chat is presented as a focused drawer with product context. Suggested messages r
 
 No interactive control may cause horizontal scrolling. Scrollable category/filter rails must contain their own overflow.
 
+## 7. Portfolio case-study pattern
+
+The `/portfolio` route is not marketplace UI. It is a hiring-manager narrative built from the same visual language:
+
+- open with a concise value proposition and real product screenshots;
+- separate human design decisions, AI-assisted implementation and automated verification;
+- pair every claimed design decision with a screenshot, measurement or test;
+- show neutral and failed experiment results rather than selecting only favorable outcomes;
+- distinguish the self-created baseline from an upstream starter;
+- provide direct routes to the live product, design system, GitHub repository and evaluation report.
+
+Avoid invented user quotes, business metrics, conversion claims or official brand affiliation.
+
 ## 7. Anti-patterns
 
 - Creating a card variant with different price/condition ordering.

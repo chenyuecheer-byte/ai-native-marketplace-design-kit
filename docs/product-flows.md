@@ -29,6 +29,7 @@ The MVP is intentionally local:
 /sell                     Three-step publishing flow
 /saved                    Locally persisted collection
 /design-system            Tokens, components, states, patterns, AI infrastructure
+/portfolio                Hiring-manager case study and evidence narrative
 ```
 
 Global shell: announcement, sticky header, search, desktop navigation, mobile menu, mobile tab bar, footer, chat drawer, toast region.

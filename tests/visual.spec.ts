@@ -9,6 +9,9 @@ const screenshots = [
   { name: "listing-wide", route: "/listing/olympus-mju-ii-film-camera", width: 1440, height: 1000 },
   { name: "sell-foldable", route: "/sell", width: 717, height: 900 },
   { name: "design-system-wide", route: "/design-system", width: 1440, height: 1000 },
+  { name: "portfolio-mobile", route: "/portfolio", width: 390, height: 844 },
+  { name: "portfolio-tablet", route: "/portfolio", width: 834, height: 1112 },
+  { name: "portfolio-wide", route: "/portfolio", width: 1440, height: 1000 },
 ];
 
 test.describe("Portfolio captures", () => {
