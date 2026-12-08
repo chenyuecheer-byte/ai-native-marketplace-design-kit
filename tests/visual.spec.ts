@@ -19,9 +19,18 @@ test.describe("Portfolio captures", () => {
     test(`capture ${item.name}`, async ({ page }) => {
       await page.setViewportSize({ width: item.width, height: item.height });
       await page.goto(item.route, { waitUntil: "networkidle" });
+      if (item.route === "/portfolio") {
+        const height = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < height; y += 900) {
+          await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y);
+          await page.waitForTimeout(80);
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(250);
+      }
       await page.screenshot({
         path: path.resolve(`docs/screenshots/final-${item.name}.png`),
-        fullPage: true,
+        fullPage: item.route !== "/portfolio",
       });
     });
   }

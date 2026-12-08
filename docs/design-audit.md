@@ -133,7 +133,7 @@ pnpm exec playwright test tests/responsive.spec.ts
 
 Actual result: **6 passed**.
 
-Measured matrix: 5 routes × 4 viewports = **20 route/viewport checks**.
+Measured matrix at the time of the initial craft audit: 5 routes × 4 viewports = **20 route/viewport checks**. The final suite now covers 6 routes including Portfolio (24 comparisons).
 
 - Mobile 390 × 844.
 - Foldable 717 × 900.
@@ -194,9 +194,9 @@ Command:
 pnpm test:e2e
 ```
 
-Actual final result in a production build: **26 passed**.
+Actual final portfolio-build result: **34 passed**.
 
-That result includes **19 behavior/quality tests** plus **7 final screenshot captures**.
+That result includes **24 behavior/quality tests** plus **10 final screenshot captures**.
 
 ### Defects found during verification
 
@@ -236,7 +236,7 @@ The final experience resolves the baseline’s missing marketplace architecture,
 
 ### Scope
 
-Five routes were captured in production and local development at 390×844, 717×900, 834×1112, and 1440×1000. Screenshots and measured JSON are stored under `docs/screenshots/audit-2026-12-09/`; unredacted local run data is kept outside the public repository.
+Five marketplace/system routes were captured in production and local development at 390×844, 717×900, 834×1112, and 1440×1000; Portfolio was added to the final 6-route matrix. Screenshots and measured JSON are stored under `docs/screenshots/audit-2026-12-09/`; unredacted local run data is kept outside the public repository.
 
 ### Findings and decisions
 
@@ -258,6 +258,17 @@ Five routes were captured in production and local development at 390×844, 717×
 
 ### Accessibility result after fixes
 
-- axe WCAG 2.0/2.1 A/AA: five routes, zero violations.
+- axe WCAG 2.0/2.1 A/AA: six routes including Portfolio, zero violations.
 - Chat keyboard trap and focus restoration covered by `tests/core-flows.spec.ts`.
 - 834px, 717px, 390px and 1440px responsive overflow checks pass after the tablet layout changes.
+
+## 10. Final Portfolio Release Audit
+
+The final production-build suite added `/portfolio` and re-ran all quality gates:
+
+- 6 routes × 4 viewports = 24 responsive route/viewport comparisons.
+- 34/34 Playwright tests passed, including 24 behavior/quality tests and 10 screenshot captures.
+- axe WCAG A/AA passed on Explore, listing detail, Sell, Saved, Design System and Portfolio.
+- Portfolio initially exposed low-contrast metadata in colored decision/next-step cards and dark table headers. Foreground values were strengthened and the scan returned to zero violations.
+- Final screenshots use a production build and no Next.js development indicator.
+- Photo persistence and dialog focus containment/restoration were verified by the final core flow suite.

@@ -50,7 +50,7 @@ Production and the current working tree need to be reviewed visually, not merely
 - Tablet product columns: currently expected 2; alternative 3 requires visual comparison.
 - Listing detail: stacked vs. two-column at 834px.
 - Overflow: `scrollWidth <= clientWidth` on every audited route/viewport.
-- Axe WCAG A/AA violations on all five routes.
+- Axe WCAG A/AA violations on all five marketplace/system routes; Portfolio added in Phase 4.
 - Browser console/page errors and failed requests.
 
 **Acceptance Criteria**
@@ -67,7 +67,7 @@ Production and the current working tree need to be reviewed visually, not merely
 - 834px home: 2 columns → 3; card width 384.9px → 251.9px; page height 6270px → 5336px.
 - 834px detail: 1 column → 2 (`434px + 324px`); page height 4355px → 3212px.
 - Zero horizontal overflow after final regression.
-- Axe: 5/5 routes pass after changes.
+- Axe: 5/5 marketplace/system routes passed at that point; the final 6-route matrix includes Portfolio.
 
 **Decision**
 
@@ -328,4 +328,47 @@ The live product and evaluation evidence needed a hiring-manager-facing interpre
 
 ## Phase 5 — Final Verification and Deployment
 
-**Status:** Not started.
+### Task 5.1 — Full production verification and release
+
+**Situation & Objective**
+
+Verify the final site as one system, update all evidence documents, and publish through the existing GitHub → Vercel path without adding scope.
+
+**Methodology**
+
+- Run typecheck and production build.
+- Run all Playwright suites serially to avoid artifact-directory collisions.
+- Capture final mobile/tablet/wide screenshots from a production server with no dev overlay.
+- Update README, Evaluation Report, Design Audit and the Chinese retrospective.
+- Check staged files for secrets and configuration mistakes.
+- Merge the verified branch to `main`, push, wait for Vercel READY, and test the public routes in a fresh anonymous browser.
+
+**Metrics**
+
+- Final test pass count.
+- Axe violations.
+- Responsive overflow failures.
+- Production route status codes.
+- Console/page/resource errors.
+- Auto-deployment commit and READY state.
+
+**Acceptance Criteria**
+
+- All quality gates pass.
+- Public pages require no login.
+- Portfolio, marketplace and design-system links work.
+- Documentation contains only measured results.
+- No secrets are committed.
+- Final deployment is traceable to a Git commit.
+
+**Result so far**
+
+- Typecheck passed.
+- Production build passed; `/portfolio` is statically generated.
+- Full Playwright suite: 34/34 passed.
+- Final responsive matrix: 24/24 route/viewport checks passed.
+- Final axe matrix: Explore, listing detail, Sell, Saved, Design System and Portfolio all passed.
+- Ten final screenshots were generated from a production build with no dev indicator.
+- Public deployment verification is pending.
+
+**Status:** In progress; local quality gates passed, deployment verification pending.

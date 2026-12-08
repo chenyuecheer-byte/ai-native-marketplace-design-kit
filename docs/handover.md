@@ -109,10 +109,11 @@ Actual current results:
 
 - Typecheck: pass.
 - Core flows: 4/4 pass.
-- Responsive: 6/6 pass; 20 route/viewport overflow checks pass.
-- Accessibility: 6/6 pass; 0 axe violations across five routes.
+- Responsive: 8/8 pass; 24 route/viewport overflow checks pass.
+- Accessibility: 7/7 pass; 0 axe violations across six routes.
 - Design contract: 3/3 pass.
-- Full production-build suite: 26/26 pass, including 19 behavior/quality tests and 7 screenshot captures.
+- Portfolio case study: 2/2 pass.
+- Full production-build suite: 34/34 pass, including 24 behavior/quality tests and 10 screenshot captures.
 - Publish flow defect found and fixed: Review is no longer skipped by a button semantic mutation.
 
 See `docs/evaluation.md` for the measured matrix and experiment protocol.

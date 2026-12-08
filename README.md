@@ -69,7 +69,7 @@ The design direction is intentionally distinct from Carousell: warm paper, ink g
 - Playwright tests for all core flows.
 - Responsive matrix across mobile, foldable, tablet, and wide viewports.
 - Horizontal overflow measurement for 20 route/viewport combinations.
-- Axe WCAG 2.0/2.1 A/AA scans on five routes.
+- Axe WCAG 2.0/2.1 A/AA scans on six routes.
 - Design-contract tests for tokens, typography, component hierarchy, and state examples.
 - Before/after browser screenshots.
 - Completed 12-run with/without-skills experiment with anonymized blind review, raw metrics and a neutral-result report.
@@ -213,7 +213,7 @@ The recorded run covers:
 - **1** keyboard order test.
 - **3** design-contract tests.
 
-Full recorded production-build suite: **26/26 passed** — 19 behavior/quality tests plus 7 screenshot captures.
+Full recorded production-build suite: **34/34 passed** — 24 behavior/quality tests plus 10 screenshot captures.
 
 Final accessibility result: **0 axe violations** across Explore, listing detail, Sell, Saved, and Design System.
 
@@ -268,6 +268,7 @@ The project skills encode a reuse gate: search tokens/components/docs, compose e
 - [Evaluation](docs/evaluation.md)
 - [Phase 2 controlled experiment](evaluation/reports/phase2-evaluation.md)
 - [Handover](docs/handover.md)
+- [中文技术复盘](docs/retrospective-zh.md)
 - [References and license notes](docs/references.md)
 
 ## License

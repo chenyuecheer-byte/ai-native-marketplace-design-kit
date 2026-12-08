@@ -44,11 +44,11 @@ Actual result: **6 passed**.
 
 Coverage:
 
-- 5 routes × 4 viewports = 20 comparisons.
-- Routes: Explore, listing detail, Sell, Saved, Design System.
+- 6 routes × 4 viewports = 24 comparisons.
+- Routes: Explore, listing detail, Sell, Saved, Design System, Portfolio.
 - Viewports: 390 × 844, 717 × 900, 834 × 1112, 1440 × 1000.
 - Measured `scrollWidth <= clientWidth` on every comparison.
-- Product grid column counts: 2 / 2 / 2 / 4.
+- Product grid column counts: 2 / 2 / 3 / 4.
 - Mobile tab bar and listing CTA reachability.
 
 ### Accessibility
@@ -57,7 +57,7 @@ Coverage:
 
 Actual result: **6 passed**.
 
-- Axe scans on all five routes using WCAG 2.0/2.1 A/AA tags.
+- Axe scans on all six routes using WCAG 2.0/2.1 A/AA tags.
 - Final axe violation count: **0**.
 - Keyboard focus sequence verified through skip link, announcement action, and home link.
 
@@ -81,11 +81,11 @@ Actual result: **3 passed**.
 
 ### Combined
 
-Actual full production-build suite: **26 passed** — 19 behavior/quality tests plus 7 final screenshot captures across core, responsive, accessibility, and design-contract tests.
+Actual full production-build suite: **34 passed** — 24 behavior/quality tests plus 10 final screenshot captures across core, responsive, accessibility, design-contract and portfolio tests.
 
 This count is a correctness result, not a benchmark or comparison claim.
 
-A separate production console check loaded all five routes at 390 × 844: every route returned HTTP 200 with **0 console errors** and **0 failed resource requests**.
+A separate production console check loaded all six routes at 390 × 844: every route returned HTTP 200 with **0 console errors** and **0 failed resource requests**.
 
 ## 4. Visual evidence
 
@@ -100,8 +100,13 @@ A separate production console check loaded all five routes at 390 × 844: every 
 | Final listing detail wide | `docs/screenshots/final-listing-wide.png` |
 | Final Sell foldable | `docs/screenshots/final-sell-foldable.png` |
 | Final Design System wide | `docs/screenshots/final-design-system-wide.png` |
+| Final Portfolio wide | `docs/screenshots/final-portfolio-wide.png` |
+| Final Portfolio tablet | `docs/screenshots/final-portfolio-tablet.png` |
+| Final Portfolio mobile | `docs/screenshots/final-portfolio-mobile.png` |
+| 834px tablet before | `docs/screenshots/audit-2026-12-09/production-before-home-tablet-full.png` |
+| 834px tablet after | `docs/screenshots/audit-2026-12-09/after-home-tablet-full.png` |
 
-Screenshots are real browser captures from the running application. Final captures should be generated from a production build to avoid development indicators.
+Screenshots are real browser captures from the running application. Final captures are generated from a production build with framework-dev indicators disabled.
 
 ## 5. State coverage assessment
 
@@ -152,8 +157,8 @@ Final:
 - Complete discover, evaluate, save, chat-demo, and publish flows.
 - Semantic token system and documented components.
 - Responsive product grid: 2 columns at 390/717px, 3 at 834px, 4 at 1440px.
-- 20/20 responsive route/viewport checks had no horizontal overflow.
-- 0 final axe violations across five routes.
+- 24/24 responsive route/viewport checks had no horizontal overflow.
+- 0 final axe violations across six routes.
 
 The baseline was created in this workspace because the supplied repository was empty. It is not represented as a third-party starter.
 
